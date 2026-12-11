@@ -25,6 +25,9 @@
   que no existe es una respuesta, no una excepción.
 - El agente consulta la lista con `list_tasks`, no en su prompt. La lista también cambia fuera del chat, y el modelo le
   creía más al historial que a una lista en el prompt.
+- Al modelo solo le llega el historial reciente (`recent()` en `app/agent/graph.py`), para no pasar el límite de tokens
+  por minuto de Groq. Empieza en un mensaje de la persona, así que ningún tool call pierde su resultado. El checkpoint
+  guarda toda la conversación.
 
 ## Webapp (`ui/`)
 - Next.js App Router con TypeScript y Tailwind. CopilotKit v2 (`@copilotkit/react-core/v2`).
