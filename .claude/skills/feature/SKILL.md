@@ -42,4 +42,5 @@ Idea: $ARGUMENTS
   with the scenarios, one line each.
 - Report the PR link and what the reviewer found in each round. If the change touches the API, say the Vercel preview
   only shows it once the PR is merged (`specs/deployment.md`).
-- When CodeRabbit has reviewed the PR, answer it (`AGENTS.md`, Answering CodeRabbit).
+- Comment `@coderabbitai review` on the PR to start CodeRabbit's review. When it arrives, answer it (`AGENTS.md`,
+  Answering CodeRabbit).

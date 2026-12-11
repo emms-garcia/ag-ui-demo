@@ -39,4 +39,5 @@ reviews:
 knowledge_base:
   code_guidelines:
     filePatterns:
-      - "specs/*.md"
+      - files: "specs/*.md"
+        applyTo: "**/*"
