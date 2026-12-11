@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg://postgres:postgres@localhost:5433/tasks"
     # The Groq client refuses to start without it.
     groq_api_key: str = ""
-    groq_model: str = "openai/gpt-oss-120b"
+    groq_model: str = "qwen/qwen3.8-27b"
     sentry_dsn: str = ""
     # Render sets it to the deployed commit.
     render_git_commit: str = ""
