@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+tone_instructions: "Be terse. Report real bugs first. Skip nits that change neither behavior nor readability."
+
+reviews:
+  profile: chill
+  auto_approvals:
+    enabled: true
+    max_merge_risk: low
+  high_level_summary_in_walkthrough: true
+  poem: false
+  in_progress_fortune: false
+  sequence_diagrams: false
+  suggested_labels: false
+  suggested_reviewers: false
+  path_filters:
+    - "!**/uv.lock"
+    - "!**/package-lock.json"
+  path_instructions:
+    - path: "features/**/*.feature"
+      instructions: >-
+        Check the scenarios against specs/gherkin_rules.md and specs/product.md. Flag implementation details in steps,
+        @wip left on built behavior, and @webapp on behavior the API keeps or decides.
+    - path: "api/alembic/versions/**"
+      instructions: >-
+        The migration must match the model in api/app/database.py: types, nullability and defaults. It must reverse
+        cleanly and handle rows that already exist.
+    - path: "specs/product.md"
+      instructions: >-
+        This file decides what the app should do. Flag any change the PR description doesn't name and explain.
+  pre_merge_checks:
+    title:
+      mode: warning
+      requirements: "Follow Conventional Commits: <type>[optional scope][!]: <description>."
+
+knowledge_base:
+  code_guidelines:
+    filePatterns:
+      - "specs/*.md"

@@ -37,6 +37,17 @@ Loop up to 3 times, until a review finds nothing worth fixing:
    with what became of each. Continue the same reviewer with `SendMessage` instead of starting a new one. Fix every
    Important finding. Fix Nits only when they noticeably improve the code.
 
+## Answering CodeRabbit
+CodeRabbit reviews every pull request (`.coderabbit.yaml`). While the repo has fewer than 10 stars, it only reviews when
+someone comments `@coderabbitai review` on the PR.
+- Read all of it: the threads (`gh api --paginate repos/{owner}/{repo}/pulls/<number>/comments`) and each review's body
+  (`gh pr view <number> --comments`). Findings outside the diff appear only in the body.
+- Check each finding against the branch's latest commit. CodeRabbit may have reviewed an older one.
+- For each finding, say whether it holds and what you'd do: fix it, or decline it with a reason. Act on the person's
+  answer.
+- A fix to behavior comes with a test that fails without it. Run `just build` before pushing the new commit.
+- Show each reply before posting it on its thread. Never resolve a thread yourself. CodeRabbit resolves its own.
+
 ## Deployment
 Read `specs/deployment.md` before changing CI, `render.yaml`, migrations or environment variables, and when debugging
 production.

@@ -42,3 +42,4 @@ Bug: $ARGUMENTS
   the Sentry issue and the root cause. Testing shows the scenario failing before the fix and passing after it. Add
   `Fixes #<number>` for a GitHub issue.
 - Leave the Sentry issue as it is. The engineer resolves it once the fix is deployed.
+- When CodeRabbit has reviewed the PR, answer it (`AGENTS.md`, Answering CodeRabbit).
