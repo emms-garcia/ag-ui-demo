@@ -29,8 +29,9 @@ Idea: $ARGUMENTS
 - Escríbelos en el archivo de features al que pertenecen, o en uno nuevo, con la etiqueta `@wip`
   (`specs/gherkin_rules.md`).
 - Cuando el producto cambia, edita `specs/product.md` para que coincida.
-- Muestra el archivo de features tal como quedó, no un resumen, y cualquier edición a `specs/product.md`. **Detente y
-  espera la aprobación de la persona.** Edita hasta que lo apruebe.
+- Muestra solo los escenarios nuevos o cambiados, tal como quedaron en el archivo, no un resumen. En un archivo nuevo,
+  incluye también la historia de usuario. Muestra también cualquier edición a `specs/product.md`. **Detente y espera la
+  aprobación de la persona.** Edita hasta que lo apruebe.
 - Haz commit solo de eso: `test(<scope>): specify <feature>`.
 
 ## 4. Construir
