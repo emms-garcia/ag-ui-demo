@@ -4,6 +4,9 @@
 - CI runs `just build`.
 - Vercel deploys a preview of the webapp and links it on the PR. Previews use the production API and database, so a PR
   that changes the API only works in its preview once it's merged.
+- Each side builds only when its own folder changes. Vercel skips a commit that leaves `ui/` alone
+  (`ui/vercel.json`), and Render ignores changes outside `api/` (`render.yaml`, `buildFilter`). A change to
+  `render.yaml` always deploys the API.
 
 ## Merging to `main`
 - Render deploys the API once CI passes on `main` (`render.yaml`, `autoDeployTrigger: checksPass`). It runs the
