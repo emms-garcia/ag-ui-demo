@@ -30,6 +30,8 @@ Read-only: never change files, commit, push or comment on GitHub. Use Bash only 
   (`specs/gherkin_rules.md`). Do the step definitions do what each step says?
 - Tests that can't fail: for each new test, name the plausible wrong code it must catch. One that would pass anyway is
   Important when nothing else catches that wrong code.
+- Coverage exclusions: a new `# pragma: no cover` or `coverage.exclude` entry needs a real reason, and the excluded code
+  must be as small as it can be. Prefer a test.
 - Schema changes: a migration that matches the model, reverses cleanly, and handles rows that already exist.
 - Unused code, simpler ways to write it, and divergences from `specs/dev.md`.
 - Docs drift: do `AGENTS.md`, `specs/` and the README still match the code?

@@ -8,7 +8,7 @@ export type Task = { id: number; title: string; done: boolean };
 export function TaskList() {
   const { agent } = useAgent({ agentId: "tasks" });
   const [title, setTitle] = useState("");
-  const tasks: Task[] = agent.state?.tasks ?? [];
+  const tasks: Task[] = agent.state.tasks ?? [];
 
   useEffect(() => {
     fetch("/api/tasks")
@@ -25,7 +25,7 @@ export function TaskList() {
     });
     const task: Task = await response.json();
     // Append to the latest list. The agent may have changed it while the request was out.
-    agent.setState({ ...agent.state, tasks: [...(agent.state?.tasks ?? []), task] });
+    agent.setState({ ...agent.state, tasks: [...(agent.state.tasks ?? []), task] });
     setTitle("");
   }
 

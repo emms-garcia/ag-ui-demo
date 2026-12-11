@@ -21,6 +21,7 @@ dev = [
     "pyright>=1.1.414",
     "pytest>=9.2.0",
     "pytest-bdd>=9.0.1",
+    "pytest-cov>=7.1.0",
     "pytest-env>=1.10.0",
     "ruff>=0.17.7",
 ]
@@ -34,6 +35,15 @@ bdd_features_base_dir = "../features"
 DATABASE_URL = "postgresql+psycopg://postgres:postgres@localhost:5433/tasks_test"
 GROQ_API_KEY = "unused-in-tests"
 SENTRY_DSN = ""
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+skip_covered = true
 
 [tool.ruff]
 line-length = 119

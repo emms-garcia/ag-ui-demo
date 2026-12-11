@@ -1,0 +1,40 @@
+from collections.abc import Iterator
+from datetime import UTC, datetime
+
+import pytest
+from langchain_core.tools import BaseTool
+from sqlalchemy import delete
+
+from app.agent.tools import complete_task, delete_task
+from app.database import Task, User, get_session
+
+TOOLS = [pytest.param(complete_task, id="complete"), pytest.param(delete_task, id="delete")]
+
+
+@pytest.fixture
+def others_task_id() -> Iterator[int]:
+    with get_session() as session:
+        other = User(name="Someone else")
+        session.add(other)
+        session.flush()
+        task = Task(user_id=other.id, title="their task", created_at=datetime.now(UTC))
+        session.add(task)
+        session.commit()
+        yield task.id
+        session.execute(delete(Task).where(Task.user_id == other.id))
+        session.delete(other)
+        session.commit()
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+def test_a_missing_task_is_an_answer(tool: BaseTool):
+    assert tool.invoke({"task_id": 999}) == "There is no task 999."
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+def test_another_users_task_is_left_alone(tool: BaseTool, others_task_id: int):
+    assert tool.invoke({"task_id": others_task_id}) == f"There is no task {others_task_id}."
+    with get_session() as session:
+        task = session.get(Task, others_task_id)
+        assert task is not None
+        assert not task.done
