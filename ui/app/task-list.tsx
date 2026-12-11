@@ -9,6 +9,7 @@ export function TaskList() {
   const { agent } = useAgent({ agentId: "tasks" });
   const [title, setTitle] = useState("");
   const tasks: Task[] = agent.state.tasks ?? [];
+  const doneCount = tasks.filter((task) => task.done).length;
 
   useEffect(() => {
     fetch("/api/tasks")
@@ -31,7 +32,10 @@ export function TaskList() {
 
   return (
     <section className="flex flex-col gap-6 overflow-y-auto bg-zinc-50 p-10">
-      <h1 className="text-3xl font-semibold">Tareas</h1>
+      <div className="flex items-baseline justify-between">
+        <h1 className="text-3xl font-semibold">Tareas</h1>
+        {tasks.length > 0 && <p className="text-zinc-500">{`Hechas: ${doneCount} de ${tasks.length}`}</p>}
+      </div>
       <form onSubmit={addTask} className="flex gap-2">
         <input
           value={title}
