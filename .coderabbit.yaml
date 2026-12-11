@@ -7,6 +7,7 @@ reviews:
   auto_approvals:
     enabled: true
     max_merge_risk: low
+    min_blocking_severity: major
   high_level_summary_in_walkthrough: true
   poem: false
   in_progress_fortune: false
