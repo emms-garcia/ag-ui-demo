@@ -34,6 +34,7 @@ dev = [
     { name = "pyright" },
     { name = "pytest" },
     { name = "pytest-bdd" },
+    { name = "pytest-env" },
     { name = "ruff" },
 ]
 
@@ -57,6 +58,7 @@ dev = [
     { name = "pyright", specifier = ">=1.1.414" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest-bdd", specifier = ">=9.0.1" },
+    { name = "pytest-env", specifier = ">=1.10.0" },
     { name = "ruff", specifier = ">=0.17.7" },
 ]
 
@@ -1075,6 +1077,19 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/c7/b4/0a03542a8842791587a18e3a970badec23deb42fcbdfa89b1294da957100/pytest_bdd-9.0.1.tar.gz", hash = "sha256:0a0c8e54e1646d384c79c47f5756fea1b4bebf97251ff2cb52105aac951276bc", size = 59391, upload-time = "2026-10-31T14:19:39.613Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c5/21/325481927d82a905707c87f84ffe6a6cf007c8c43853e5359b6b657b4f12/pytest_bdd-9.0.1-py3-none-any.whl", hash = "sha256:54e84b8d497ac87af76cfbc1a285584d34eeb762072f81793c9ed7ef0993883d", size = 51220, upload-time = "2026-10-31T14:19:38.074Z" },
+]
+
+[[package]]
+name = "pytest-env"
+version = "1.10.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pytest" },
+    { name = "python-dotenv" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/98/b2/1d953b8ebffd888b427a5aa2a591b87f8a78852a1ee510c30996b0385c7e/pytest_env-1.10.0.tar.gz", hash = "sha256:6c91d02b954d34b18c8868d0535443eaf3c4987ecaa9c6f5a3e1050895545bb3", size = 69067, upload-time = "2026-12-10T23:26:31.701Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/7d/6f/6c24c0c72d2ee687c246bc743475169d6a130880cfe150d614299c39d900/pytest_env-1.10.0-py3-none-any.whl", hash = "sha256:89d59cd294511eaec60d4586c80ce0670d1bdb719f5f22fc9855a8ab24324a6e", size = 67141, upload-time = "2026-12-10T23:26:30.432Z" },
 ]
 
 [[package]]

@@ -3,6 +3,7 @@ from datetime import UTC, datetime
 from langchain_core.tools import tool
 
 from app.database import Task, get_session
+from app.tasks import users_task
 from app.users import current_user_id
 
 
@@ -20,8 +21,8 @@ def add_task(title: str) -> str:
 def complete_task(task_id: int) -> str:
     """Mark the task with the given id as done."""
     with get_session() as session:
-        task = session.get(Task, task_id)
-        if task is None or task.user_id != current_user_id():
+        task = users_task(session, current_user_id(), task_id)
+        if task is None:
             return f"There is no task {task_id}."
         days_open = (datetime.now(UTC) - task.created_at).days
         task.done = True
@@ -33,8 +34,8 @@ def complete_task(task_id: int) -> str:
 def delete_task(task_id: int) -> str:
     """Delete the task with the given id."""
     with get_session() as session:
-        task = session.get(Task, task_id)
-        if task is None or task.user_id != current_user_id():
+        task = users_task(session, current_user_id(), task_id)
+        if task is None:
             return f"There is no task {task_id}."
         session.delete(task)
         session.commit()

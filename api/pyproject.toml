@@ -21,6 +21,7 @@ dev = [
     "pyright>=1.1.414",
     "pytest>=9.2.0",
     "pytest-bdd>=9.0.1",
+    "pytest-env>=1.10.0",
     "ruff>=0.17.7",
 ]
 
@@ -28,12 +29,22 @@ dev = [
 testpaths = ["tests"]
 bdd_features_base_dir = "../features"
 
+[tool.pytest_env]
+# pytest-env sets these before any import. They override the shell and .env.
+DATABASE_URL = "postgresql+psycopg://postgres:postgres@localhost:5433/tasks_test"
+GROQ_API_KEY = "unused-in-tests"
+SENTRY_DSN = ""
+
 [tool.ruff]
 line-length = 119
 target-version = "py313"
 
 [tool.ruff.lint]
 select = ["F", "E", "W", "I", "UP", "B", "SIM", "RUF", "DTZ", "ANN"]
+
+[tool.ruff.lint.isort]
+# The alembic/ migrations folder would otherwise make ruff treat the alembic package as ours.
+known-third-party = ["alembic"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["ANN"]

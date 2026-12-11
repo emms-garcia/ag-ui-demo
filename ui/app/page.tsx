@@ -8,7 +8,7 @@ import { TaskList } from "./task-list";
 export default function Home() {
   return (
     <CopilotKit runtimeUrl="/api/copilotkit" enableInspector={false}>
-      <main className="grid h-screen grid-cols-[1fr_1fr]">
+      <main className="grid h-screen grid-cols-2">
         <TaskList />
         <CopilotChat
           agentId="tasks"

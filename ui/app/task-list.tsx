@@ -3,7 +3,7 @@
 import { useAgent } from "@copilotkit/react-core/v2";
 import { type FormEvent, useEffect, useState } from "react";
 
-type Task = { id: number; title: string; done: boolean };
+export type Task = { id: number; title: string; done: boolean };
 
 export function TaskList() {
   const { agent } = useAgent({ agentId: "tasks" });
@@ -24,7 +24,8 @@ export function TaskList() {
       body: JSON.stringify({ title }),
     });
     const task: Task = await response.json();
-    agent.setState({ ...agent.state, tasks: [...tasks, task] });
+    // Append to the latest list. The agent may have changed it while the request was out.
+    agent.setState({ ...agent.state, tasks: [...(agent.state?.tasks ?? []), task] });
     setTitle("");
   }
 

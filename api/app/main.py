@@ -20,6 +20,6 @@ app = FastAPI(title="ag-ui-demo")
 app.include_router(tasks.router)
 
 model = ChatGroq(model=settings.groq_model, api_key=SecretStr(settings.groq_api_key))
-# Threads live in memory: a restart or a redeploy starts every conversation over.
+# Threads live in memory. A restart or a redeploy starts every conversation over.
 graph = build_graph(model, InMemorySaver())
 add_langgraph_fastapi_endpoint(app, LangGraphAgent(name="tasks", graph=graph), "/agent")

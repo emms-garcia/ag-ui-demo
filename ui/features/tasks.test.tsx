@@ -1,17 +1,17 @@
 import { describeFeature, loadFeature } from "@amiceli/vitest-cucumber";
-import { render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect } from "vitest";
 
 import { TaskList } from "../app/task-list";
-import { agent, cleanup, resetAgent, respondWith } from "../test/fake-agent";
+import { agent, resetAgent, respondWith } from "../test/fake-agent";
 
 const feature = await loadFeature("../features/tasks.feature");
 
 describeFeature(
   feature,
   ({ Scenario, BeforeEachScenario, AfterEachScenario }) => {
-    // Each step is a test of its own, so the page and the agent reset per scenario.
+    // Each step is a test of its own. The page and the agent reset once per scenario.
     BeforeEachScenario(resetAgent);
     AfterEachScenario(cleanup);
 

@@ -16,7 +16,7 @@ db:
 migrate: db
     uv run alembic upgrade head
 
-# Create a migration, such as `just migration "add the important column"`
+# Create a migration with the given message
 [working-directory('api')]
 migration message:
     uv run alembic revision -m "{{ message }}"
@@ -26,12 +26,12 @@ migration message:
 api: migrate
     uv run uvicorn app.main:app --port 8010 --reload
 
-# Serve the webapp on localhost:3000, talking to the local API
+# Serve the webapp on localhost:3000 against the local API
 [working-directory('ui')]
 ui:
     npm run dev
 
-# Run the API's tests, or only the given pytest arguments
+# Run the API's tests with optional pytest arguments
 [working-directory('api')]
 test *args: db
     uv run pytest {{ args }}
@@ -51,7 +51,7 @@ fix:
 ui-test:
     npm test
 
-# Build the webapp as it ships, which also type-checks it
+# Build and type-check the webapp as it ships
 [working-directory('ui')]
 ui-build:
     npm run build

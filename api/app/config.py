@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     @classmethod
     def use_psycopg(cls, url: str) -> str:
         """Open Postgres URLs with psycopg 3."""
-        # Render gives postgresql:// URLs, which SQLAlchemy would open with psycopg2.
+        # Render gives postgresql:// URLs. SQLAlchemy would open them with psycopg2.
         return url.replace("postgresql://", "postgresql+psycopg://", 1)
 
 

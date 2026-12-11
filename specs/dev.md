@@ -24,7 +24,7 @@
 ## Tests
 - Behavior starts as a scenario in `features/` (`specs/gherkin_rules.md`).
 - API scenarios: step definitions in `api/tests/test_<feature>.py` with pytest-bdd. They run the real graph and database.
-  The model is `ScriptedChatModel`, so tests never call Groq.
+  The model is `ScriptedChatModel` from `api/tests/fakes.py`, so tests never call Groq.
 - `@webapp` scenarios: `ui/features/<feature>.test.tsx` with vitest-cucumber, on the fake agent in `ui/test/fake-agent.ts`.
   Check what the screen shows, not which mocks were called.
 - Unit tests cover the edge cases scenarios don't: `api/tests/test_*.py` and `ui/**/*.test.tsx`.
