@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const apiUrl = process.env.API_URL ?? "http://localhost:8010";
+const apiUrl = (process.env.API_URL ?? "http://localhost:8010").replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
   devIndicators: false,
@@ -11,7 +11,11 @@ const nextConfig: NextConfig = {
   },
   // The browser calls the API through the webapp, so the API needs no CORS.
   async rewrites() {
-    return [{ source: "/api/tasks/:path*", destination: `${apiUrl}/tasks/:path*` }];
+    // Two rules, so /api/tasks reaches /tasks without the trailing slash the API would redirect.
+    return [
+      { source: "/api/tasks", destination: `${apiUrl}/tasks` },
+      { source: "/api/tasks/:path+", destination: `${apiUrl}/tasks/:path+` },
+    ];
   },
 };
 
