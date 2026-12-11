@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -15,6 +16,13 @@ class Settings(BaseSettings):
     sentry_dsn: str = ""
     # Render sets it to the deployed commit.
     render_git_commit: str = ""
+
+    @field_validator("database_url")
+    @classmethod
+    def use_psycopg(cls, url: str) -> str:
+        """Open Postgres URLs with psycopg 3."""
+        # Render gives postgresql:// URLs, which SQLAlchemy would open with psycopg2.
+        return url.replace("postgresql://", "postgresql+psycopg://", 1)
 
 
 settings = Settings()
