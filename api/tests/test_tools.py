@@ -1,10 +1,11 @@
+import json
 from collections.abc import Iterator
 
 import pytest
 from langchain_core.tools import BaseTool
 from sqlalchemy import delete
 
-from app.agent.tools import complete_task, delete_task, list_tasks
+from app.agent.tools import add_task, complete_task, delete_task, list_tasks
 from app.database import Task, User, get_session
 
 TOOLS = [pytest.param(complete_task, id="complete"), pytest.param(delete_task, id="delete")]
@@ -23,6 +24,20 @@ def others_task_id() -> Iterator[int]:
         session.execute(delete(Task).where(Task.user_id == other.id))
         session.delete(other)
         session.commit()
+
+
+@pytest.mark.parametrize(
+    "title",
+    [pytest.param("   ", id="blank"), pytest.param("a" * 201, id="too-long")],
+)
+def test_add_task_refuses_an_invalid_title(title: str):
+    assert add_task.invoke({"title": title}).startswith("No se agregó la tarea.")
+    assert list_tasks.invoke({}) == "[]"
+
+
+def test_add_task_trims_the_title():
+    add_task.invoke({"title": "  comprar leche  "})
+    assert [task["title"] for task in json.loads(list_tasks.invoke({}))] == ["comprar leche"]
 
 
 def test_list_tasks_leaves_out_another_users_tasks(others_task_id: int):

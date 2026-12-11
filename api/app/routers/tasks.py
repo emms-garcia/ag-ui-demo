@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 from app.database import Task, get_session
-from app.schemas import TaskOut
+from app.schemas import TaskOut, TaskTitle
 from app.tasks import users_tasks
 from app.users import current_user_id
 
@@ -10,7 +10,7 @@ router = APIRouter(prefix="/tasks", tags=["tasks"])
 
 
 class TaskIn(BaseModel):
-    title: str = Field(min_length=1, max_length=200)
+    title: TaskTitle
 
 
 @router.get("")
