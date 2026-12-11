@@ -1,3 +1,4 @@
+import { act } from "@testing-library/react";
 import { useEffect, useReducer } from "react";
 import { vi } from "vitest";
 
@@ -5,6 +6,9 @@ import type { Task } from "../app/task-list";
 
 type Listener = () => void;
 const listeners = new Set<Listener>();
+
+type Subscriber = { onRunInitialized?: () => void };
+const subscribers = new Set<Subscriber>();
 
 type State = { tasks?: Task[] };
 
@@ -16,7 +20,16 @@ export const agent = {
     agent.state = state;
     listeners.forEach((listener) => listener());
   },
+  subscribe(subscriber: Subscriber) {
+    subscribers.add(subscriber);
+    return { unsubscribe: () => subscribers.delete(subscriber) };
+  },
 };
+
+// What CopilotKit's agent tells its subscribers when the person sends a message.
+export function startRun() {
+  act(() => subscribers.forEach((subscriber) => subscriber.onRunInitialized?.()));
+}
 
 export function useFakeAgent() {
   const [, rerender] = useReducer((count: number) => count + 1, 0);
