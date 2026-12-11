@@ -10,7 +10,8 @@ Engineers drive Claude Code with two commands. Run `claude` in the repo and type
 - `/bug-fix <Sentry issue or GitHub issue>`: Claude reads the error from Sentry, reproduces it as a failing scenario, fixes
   it, has it reviewed, and opens a pull request.
 
-The spec comes first in both. You own what the app should do, in `features/` and `specs/`. Claude writes the code.
+The spec comes first in both. You own what the app should do. `specs/product.md` says what it's for and what's out of
+scope, and `features/` gives examples. Claude proposes changes to them and writes the code.
 The rules for branches, commits and pull requests are in `AGENTS.md`, Workflow, for Claude and for anyone committing by
 hand.
 
