@@ -1,10 +1,17 @@
+import json
 from datetime import UTC, datetime
 
 from langchain_core.tools import tool
 
 from app.database import Task, get_session
-from app.tasks import users_task
+from app.tasks import users_task, users_tasks
 from app.users import current_user_id
+
+
+@tool
+def list_tasks() -> str:
+    """List the user's tasks with their ids and whether they are done."""
+    return json.dumps([task.model_dump() for task in users_tasks(current_user_id())], ensure_ascii=False)
 
 
 @tool
@@ -42,4 +49,4 @@ def delete_task(task_id: int) -> str:
         return f"Se borró '{task.title}'."
 
 
-TOOLS = [add_task, complete_task, delete_task]
+TOOLS = [list_tasks, add_task, complete_task, delete_task]

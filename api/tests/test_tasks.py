@@ -1,9 +1,10 @@
 import asyncio
+import json
 from dataclasses import dataclass
 
 import pytest
 from fastapi.testclient import TestClient
-from langchain_core.messages import AIMessage, HumanMessage
+from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph.state import CompiledStateGraph
 from pytest_bdd import given, parsers, scenarios, then, when
@@ -59,7 +60,7 @@ def ask_to_delete(agent: Agent, client: TestClient, title: str) -> None:
 
 @when("le mando un mensaje al agente", target_fixture="agent_state")
 def send_a_message(agent: Agent) -> dict:
-    return agent.run()
+    return agent.run(tool_call("list_tasks"))
 
 
 @then(parsers.parse('mi lista muestra "{title}"'))
@@ -79,4 +80,5 @@ def list_is_empty(client: TestClient) -> None:
 
 @then(parsers.parse('el agente ve "{title}"'))
 def agent_sees(agent_state: dict, title: str) -> None:
-    assert [task.title for task in agent_state["tasks"]] == [title]
+    listed = next(message for message in agent_state["messages"] if isinstance(message, ToolMessage))
+    assert [task["title"] for task in json.loads(listed.content)] == [title]
