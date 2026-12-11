@@ -1,48 +1,50 @@
 ---
 name: feature
-description: Shape a feature with the engineer as Gherkin scenarios, then build it, have it reviewed, and open a pull request.
+description: Da forma a una funcionalidad con la persona como escenarios de Gherkin, luego constrúyela, haz que la revisen y abre un pull request.
 argument-hint: "[idea]"
 disable-model-invocation: true
 ---
 
-# Build a feature, spec first
+# Construir una funcionalidad, con la especificación primero
 
 Idea: $ARGUMENTS
 
-## 1. Prepare
-- Before anything else, restate the idea in one sentence: what changes and who it helps. Then say in one line what
-  comes next.
-- `git fetch origin` and branch from `origin/main` as `feat/<kebab-case-name>`.
-- Read `specs/product.md`, `specs/gherkin_rules.md`, the `features/` files the idea touches, and the code behind them.
+## 1. Preparar
+- Antes que nada, repite la idea en una frase: qué cambia y a quién ayuda. Luego di en una línea qué sigue.
+- `git fetch origin` y crea una rama desde `origin/main` llamada `feat/<kebab-case-name>`.
+- Lee `specs/product.md`, `specs/gherkin_rules.md`, los archivos de `features/` que toca la idea y el código detrás de
+  ellos.
 
-## 2. Shape the behavior with the engineer
-- Check it against `specs/product.md` and say the result in one line, even when it fits. When it conflicts with a rule
-  or with what's out of scope, say which, and ask whether the product should change. If it shouldn't, stop here.
-- Ask questions until the behavior is clear, a few at a time. When there's a choice, give the options and recommend one.
-- Raise the edge cases the code makes visible: existing data, both ways to change tasks (the list and the agent), and
-  what the agent should say.
-- Then outline: the user story, each scenario in one line, which ones are `@webapp`, and what changes in the database,
-  the API, the agent and the webapp.
+## 2. Darle forma al comportamiento con la persona
+- Revísala contra `specs/product.md` y di el resultado en una línea, aunque encaje. Cuando choca con una regla o con lo
+  que está fuera de alcance, di con cuál, y pregunta si el producto debe cambiar. Si no, detente aquí.
+- Haz preguntas hasta que el comportamiento esté claro, pocas a la vez. Cuando haya opciones, preséntalas y recomienda
+  una.
+- Saca los casos límite que el código deja ver: los datos que ya existen, las dos formas de cambiar tareas (la lista y
+  el agente) y qué debe decir el agente.
+- Luego haz un esbozo: la historia de usuario, cada escenario en una línea, cuáles son `@webapp`, y qué cambia en la
+  base de datos, la API, el agente y la webapp.
 
-## 3. Write the scenarios and stop
-- Write them in the feature file they belong to, or a new one, tagged `@wip` (`specs/gherkin_rules.md`).
-- When the product changes, edit `specs/product.md` to match.
-- Show the feature file as written, not a summary, and any `specs/product.md` edit. **Stop and wait for the engineer's
-  approval.** Edit until they approve.
-- Commit them on their own: `test(<scope>): specify <feature>`.
+## 3. Escribir los escenarios y detenerse
+- Escríbelos en el archivo de features al que pertenecen, o en uno nuevo, con la etiqueta `@wip`
+  (`specs/gherkin_rules.md`).
+- Cuando el producto cambia, edita `specs/product.md` para que coincida.
+- Muestra el archivo de features tal como quedó, no un resumen, y cualquier edición a `specs/product.md`. **Detente y
+  espera la aprobación de la persona.** Edita hasta que lo apruebe.
+- Haz commit solo de eso: `test(<scope>): specify <feature>`.
 
-## 4. Build
-- Follow `AGENTS.md`, Writing code: write, `just build`, review, up to 3 rounds.
-- Build each scenario and remove its `@wip`. Step definitions go in `api/tests/test_<feature>.py`, and `@webapp` ones in
-  `ui/features/<feature>.test.tsx`.
-- A schema change gets a migration (`just migration`).
+## 4. Construir
+- Sigue `AGENTS.md`, Escribir código: escribe, `just build`, revisión, hasta 3 rondas.
+- Construye cada escenario y quítale su `@wip`. Las definiciones de pasos van en `api/tests/test_<feature>.py`, y las de
+  `@webapp` en `ui/features/<feature>.test.tsx`.
+- Un cambio de esquema lleva una migración (`just migration`).
 
-## 5. Open the pull request
-- Squash the branch into one commit with a Conventional Commit subject, such as `feat(tasks): ...`.
-- Ask before pushing. Then open the PR with `gh`, its body from `.github/pull_request_template.md`. Start the Description
-  with the scenarios, one line each.
-- Report the PR link and what the reviewer found in each round. If the change touches the API, say the Vercel preview
-  only shows it once the PR is merged (`specs/deployment.md`). If it changes the webapp, say what to try in the preview
-  and what should happen. The tests don't apply styles or layout, so the preview is where those problems show.
-- Comment `@coderabbitai review` on the PR to start CodeRabbit's review. When it arrives, answer it (`AGENTS.md`,
-  Answering CodeRabbit).
+## 5. Abrir el pull request
+- Junta la rama en un solo commit con un asunto de Conventional Commits, como `feat(tasks): ...`.
+- Pregunta antes de hacer push. Luego abre el PR con `gh`, con el cuerpo de `.github/pull_request_template.md`, en
+  inglés. Empieza la descripción con los escenarios, uno por línea.
+- Reporta el link del PR y lo que encontró el reviewer en cada ronda. Si el cambio toca la API, di que el preview de
+  Vercel solo lo muestra después del merge (`specs/deployment.md`). Si cambia la webapp, di qué probar en el preview y
+  qué debe pasar. Las pruebas no aplican estilos ni layout, así que el preview es donde se ven esos problemas.
+- Comenta `@coderabbitai review` en el PR para empezar la revisión de CodeRabbit. Cuando llegue, respóndela
+  (`AGENTS.md`, Responder a CodeRabbit).

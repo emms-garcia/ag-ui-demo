@@ -1,46 +1,48 @@
 ---
 name: bug-fix
-description: Fix a production bug from a Sentry issue or a GitHub issue. Reproduce it as a failing scenario first, then fix it, have it reviewed, and open a pull request.
-argument-hint: "[Sentry issue ID or URL, or GitHub issue number]"
+description: Arregla un bug de producción a partir de un issue de Sentry o de GitHub. Primero lo reproduce con un escenario que falla, luego lo arregla, hace que lo revisen y abre un pull request.
+argument-hint: "[ID o URL del issue de Sentry, o número del issue de GitHub]"
 disable-model-invocation: true
 ---
 
-# Fix a bug, failing test first
+# Arreglar un bug, con la prueba que falla primero
 
 Bug: $ARGUMENTS
 
-## 1. Gather the evidence
-- A Sentry issue ID or URL: read it with the Sentry MCP server. Find the organization and project with its tools, and ask
-  the engineer when there are several. Get the latest event's stack trace with its local variables, the error message,
-  and the tags `release` and `environment`. Read the breadcrumbs when the trace isn't enough.
-- A GitHub issue number: `gh issue view <number> --comments`. Read any Sentry issue it links.
-- Check whether `main` changed the failing code since the event's release:
+## 1. Reunir la evidencia
+- Un ID o URL de un issue de Sentry: léelo con el servidor MCP de Sentry. Encuentra la organización y el proyecto con
+  sus herramientas, y pregúntale a la persona cuando haya varios. Saca el stack trace del último evento con sus
+  variables locales, el mensaje de error y los tags `release` y `environment`. Lee los breadcrumbs cuando el trace no
+  alcance.
+- Un número de issue de GitHub: `gh issue view <number> --comments`. Lee cualquier issue de Sentry que enlace.
+- Revisa si `main` cambió el código que falla desde el release del evento:
   `git fetch origin && git log <release>..origin/main -- <file>`.
-- Summarize in a few lines: what failed, at which `file:line`, with which data, since which release.
+- Resume en pocas líneas: qué falló, en qué `file:line`, con qué datos y desde qué release.
 
-## 2. Find the root cause
-- Read the code at the failing line, then work back to why the data looks like that. A null is a symptom. Find what
-  wrote it, and whether other code paths do the same.
-- Check the expected behavior against `specs/product.md` and `features/`. When fixing it would change what the product
-  promises, it's a feature, not a bug: say so and stop.
-- Explain the root cause in two or three sentences and propose the fix, including what happens to data production already
-  has. **Wait for the engineer to agree before writing code.**
+## 2. Encontrar la causa raíz
+- Lee el código en la línea que falla, y luego ve hacia atrás hasta entender por qué los datos se ven así. Un null es un
+  síntoma. Encuentra qué lo escribió, y si otros caminos del código hacen lo mismo.
+- Revisa el comportamiento esperado contra `specs/product.md` y `features/`. Cuando arreglarlo cambiaría lo que promete
+  el producto, es una funcionalidad, no un bug: dilo y detente.
+- Explica la causa raíz en dos o tres frases y propón el arreglo, incluido qué pasa con los datos que ya tiene
+  producción. **Espera a que la persona esté de acuerdo antes de escribir código.**
 
-## 3. Reproduce it (red)
-- `git fetch origin` and branch from `origin/main` as `fix/<kebab-case-name>`.
-- Add a scenario that reproduces the bug to the feature it belongs to, with the same shape of data as production. Reuse
-  existing steps where you can. No `@wip`: it describes behavior that should already work.
-- Run it and show it failing with the same error as in Sentry. If it passes, the reproduction is wrong. Go back to step 2.
+## 3. Reproducirlo (rojo)
+- `git fetch origin` y crea una rama desde `origin/main` llamada `fix/<kebab-case-name>`.
+- Agrega un escenario que reproduzca el bug en la característica a la que pertenece, con datos de la misma forma que en
+  producción. Reutiliza los pasos que ya existen cuando puedas. Sin `@wip`: describe un comportamiento que ya debería
+  funcionar.
+- Córrelo y muéstralo fallando con el mismo error que en Sentry. Si pasa, la reproducción está mal. Regresa al paso 2.
 
-## 4. Fix it (green)
-- Fix the root cause, not the symptom. When production already has broken rows, the migration fixes them too.
-- Follow `AGENTS.md`, Writing code: write, `just build`, review, up to 3 rounds.
+## 4. Arreglarlo (verde)
+- Arregla la causa raíz, no el síntoma. Cuando producción ya tiene filas rotas, la migración también las arregla.
+- Sigue `AGENTS.md`, Escribir código: escribe, `just build`, revisión, hasta 3 rondas.
 
-## 5. Open the pull request
-- Squash the branch into one commit with a `fix(<scope>): ...` subject.
-- Ask before pushing. Then open the PR with `gh`, its body from `.github/pull_request_template.md`. The Description names
-  the Sentry issue and the root cause. Testing shows the scenario failing before the fix and passing after it. Add
-  `Fixes #<number>` for a GitHub issue.
-- Leave the Sentry issue as it is. The engineer resolves it once the fix is deployed.
-- Comment `@coderabbitai review` on the PR to start CodeRabbit's review. When it arrives, answer it (`AGENTS.md`,
-  Answering CodeRabbit).
+## 5. Abrir el pull request
+- Junta la rama en un solo commit con un asunto `fix(<scope>): ...`.
+- Pregunta antes de hacer push. Luego abre el PR con `gh`, con el cuerpo de `.github/pull_request_template.md`, en
+  inglés. La descripción nombra el issue de Sentry y la causa raíz. Testing muestra el escenario fallando antes del
+  arreglo y pasando después. Agrega `Fixes #<number>` para un issue de GitHub.
+- Deja el issue de Sentry como está. La persona lo resuelve cuando el arreglo ya esté desplegado.
+- Comenta `@coderabbitai review` en el PR para empezar la revisión de CodeRabbit. Cuando llegue, respóndela
+  (`AGENTS.md`, Responder a CodeRabbit).

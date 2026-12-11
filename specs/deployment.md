@@ -1,33 +1,35 @@
-# Deployment
+# Despliegue
 
 ## Pull requests
-- CI runs `just build`.
-- Vercel deploys a preview of the webapp and links it on the PR. Previews use the production API and database, so a PR
-  that changes the API only works in its preview once it's merged.
-- Each side builds only when its own folder changes. Vercel skips a build when `ui/` hasn't changed since its last
-  successful deployment (`ui/vercel.json`), and Render ignores changes outside `api/` (`render.yaml`, `buildFilter`). A
-  change to `render.yaml` always deploys the API.
+- El CI corre `just build`.
+- Vercel despliega un preview de la webapp y lo enlaza en el PR. Los previews usan la API y la base de datos de
+  producción, así que un PR que cambia la API solo funciona en su preview después del merge.
+- Cada lado hace build solo cuando cambia su propia carpeta. Vercel se salta un build cuando `ui/` no cambió desde su
+  último despliegue exitoso (`ui/vercel.json`), y Render ignora los cambios fuera de `api/` (`render.yaml`,
+  `buildFilter`). Un cambio a `render.yaml` siempre despliega la API.
 
-## Merging to `main`
-- Render deploys the API once CI passes on `main` (`render.yaml`, `autoDeployTrigger: checksPass`). It runs the
-  migrations on start, because the free plan has no pre-deploy step.
-- Vercel deploys the webapp to production.
+## Merge a `main`
+- Render despliega la API cuando el CI pasa en `main` (`render.yaml`, `autoDeployTrigger: checksPass`). Corre las
+  migraciones al arrancar, porque el plan gratuito no tiene paso previo al despliegue.
+- Vercel despliega la webapp a producción.
 
-## Settings outside the repo
-- Render: `GROQ_API_KEY` and `SENTRY_DSN`. `DATABASE_URL` comes from the Render database.
-- Vercel: `API_URL`, the API's Render URL, for Production and Preview.
-- Secrets never go in the repo. Locally they live in `.env`, which git ignores.
+## Configuración fuera del repo
+- Render: `GROQ_API_KEY` y `SENTRY_DSN`. `DATABASE_URL` viene de la base de datos de Render.
+- Vercel: `API_URL`, la URL de la API en Render, para Production y Preview.
+- Los secretos nunca van en el repo. En local viven en `.env`, que git ignora.
 
-## Debugging production
-- Errors: the Sentry project that `SENTRY_DSN` points to. The Sentry MCP server finds it after you sign in. Each event
-  carries `environment` and `release`, which is the deployed commit.
-- API logs: the API service in Render's dashboard.
-- Check whether `main` changed the failing code since the release in the event: `git log <release>..origin/main -- <file>`.
+## Depurar producción
+- Errores: el proyecto de Sentry al que apunta `SENTRY_DSN`. El servidor MCP de Sentry lo encuentra después de iniciar
+  sesión. Cada evento trae `environment` y `release`, que es el commit desplegado.
+- Logs de la API: el servicio de la API en el dashboard de Render.
+- Revisa si `main` cambió el código que falla desde el release del evento: `git log <release>..origin/main -- <file>`.
 
-## Free plan limits
-- The API sleeps after 15 minutes idle. The first request after that takes about a minute.
-- Render's free Postgres expires 30 days after creation. Recreate it from `render.yaml`. Its data is demo data.
-- Conversations live in memory, so a deploy or a restart starts them over.
+## Límites del plan gratuito
+- La API se duerme tras 15 minutos sin uso. La primera petición después tarda cerca de un minuto.
+- El Postgres gratuito de Render vence 30 días después de crearse. Vuelve a crearlo desde `render.yaml`. Sus datos son
+  de demo.
+- Las conversaciones viven en memoria, así que un despliegue o un reinicio las empieza de nuevo.
 
 ## Rollback
-Redeploy the previous deploy from Render's dashboard, and promote the previous deployment in Vercel's.
+Vuelve a desplegar el despliegue anterior desde el dashboard de Render, y promueve el despliegue anterior en el de
+Vercel.

@@ -28,12 +28,12 @@ def others_task_id() -> Iterator[int]:
 
 @pytest.mark.parametrize("tool", TOOLS)
 def test_a_missing_task_is_an_answer(tool: BaseTool):
-    assert tool.invoke({"task_id": 999}) == "There is no task 999."
+    assert tool.invoke({"task_id": 999}) == "No existe la tarea 999."
 
 
 @pytest.mark.parametrize("tool", TOOLS)
 def test_another_users_task_is_left_alone(tool: BaseTool, others_task_id: int):
-    assert tool.invoke({"task_id": others_task_id}) == f"There is no task {others_task_id}."
+    assert tool.invoke({"task_id": others_task_id}) == f"No existe la tarea {others_task_id}."
     with get_session() as session:
         task = session.get(Task, others_task_id)
         assert task is not None

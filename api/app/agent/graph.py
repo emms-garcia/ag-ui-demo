@@ -13,10 +13,10 @@ from app.tasks import users_tasks
 from app.users import current_user_id
 
 PROMPT = """\
-You help the user manage their task list. Use the tools to add, complete and delete tasks.
-Refer to tasks by their title when talking to the user. Keep your replies short.
+Ayudas al usuario a manejar su lista de tareas. Usa las herramientas para agregar, completar y borrar tareas.
+Cuando hables con el usuario, refiérete a las tareas por su título. Responde en español y de forma breve.
 
-The user's tasks, as JSON:
+Las tareas del usuario, en JSON:
 {tasks}
 """
 

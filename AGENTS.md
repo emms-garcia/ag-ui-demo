@@ -1,59 +1,67 @@
 # ag-ui-demo
-A task list you manage by chatting with an agent. It shows how we work with Claude Code: the spec first, then the code,
-reviewed before every pull request.
+Una lista de tareas que manejas platicando con un agente. Muestra cómo trabajamos con Claude Code: primero la
+especificación, luego el código, con revisión antes de cada pull request.
 
-People: see `README.md`.
+Personas: lean `README.md`.
 
-# Agents
-- Be terse. Keep PR descriptions, summaries and reviews short.
-- Know what a task is for and who it helps before writing code. Ask when goals, behavior or names are unclear.
-- Never guess a name, path, command or flag. Check it at its source, at the version the repo pins.
-- Keep tangents out of scope. Tell the engineer about side issues in your report. They decide whether one becomes a
-  GitHub issue.
-- Write what others need to know in the repo: `specs/`, a README, a one-line comment or the PR. Never only in your memory.
-- Treat anomalies as leads. Explain an unexpected value, warning or flaky test, or record it in the PR.
+# Agentes
+- Sé breve. Las descripciones de PR, los resúmenes y las revisiones van cortos.
+- Antes de escribir código, entiende para qué es la tarea y a quién ayuda. Pregunta cuando los objetivos, el
+  comportamiento o los nombres no estén claros.
+- Nunca adivines un nombre, una ruta, un comando o un flag. Revísalo en su fuente, en la versión que fija el repo.
+- No te salgas del alcance. Los problemas laterales van en tu reporte a la persona con la que trabajas. Esa persona
+  decide si alguno se vuelve un issue de GitHub.
+- Lo que otros necesiten saber va en el repo: `specs/`, un README, un comentario de una línea o el PR. Nunca solo en tu
+  memoria.
+- Trata las anomalías como pistas. Explica un valor inesperado, una advertencia o una prueba inestable, o déjalo
+  anotado en el PR.
 
-## The project
-- `specs/product.md`: what the app is for, its rules and what's out of scope. It decides what the app should do.
-  Change it only with a person's approval, in the same pull request as the change that needs it.
-- `features/`: the spec by example, as Gherkin scenarios. Rules in `specs/gherkin_rules.md`.
-- `specs/product.md`, `specs/gherkin_rules.md` and the scenarios are in Spanish, like the app's text. Everything else,
-  code and comments included, is in English.
-- `api/`: FastAPI with a LangGraph agent served over AG-UI, on Postgres with SQLAlchemy and Alembic.
-- `ui/`: Next.js with CopilotKit. The task list and the chat. It reaches the API through its own `/api/*` routes.
-- Production: the API on Render, the webapp on Vercel, errors in Sentry (`specs/deployment.md`).
+## Idioma
+- Los docs del repo, los escenarios y los textos de la app y del agente están en español.
+- El código, los comentarios, los commits, los PRs y los comentarios en GitHub están en inglés.
 
-## Workflow
-- A feature: `/feature <idea>`. A bug: `/bug-fix <Sentry issue or GitHub issue>`.
-- Every change goes through a pull request from its own branch. `main` is protected.
-- Branches are `<type>/<slug>`. Commit subjects and PR titles follow Conventional Commits. PR bodies follow
-  `.github/pull_request_template.md`.
-- Keep a branch to one commit until its PR is open: amend and force-push. Once the PR is open, add new commits.
-- Ask before pushing. Never merge a pull request.
+## El proyecto
+- `specs/product.md`: para qué es la app, sus reglas y qué queda fuera de alcance. Decide qué debe hacer la app.
+  Cámbialo solo con la aprobación de una persona, en el mismo pull request que el cambio que lo necesita.
+- `features/`: la especificación con ejemplos, como escenarios de Gherkin. Las reglas están en `specs/gherkin_rules.md`.
+- `api/`: FastAPI con un agente de LangGraph servido por AG-UI, sobre Postgres con SQLAlchemy y Alembic.
+- `ui/`: Next.js con CopilotKit. La lista de tareas y el chat. Llega a la API por sus propias rutas `/api/*`.
+- Producción: la API en Render, la webapp en Vercel y los errores en Sentry (`specs/deployment.md`).
 
-## Writing code
-Loop up to 3 times, until a review finds nothing worth fixing:
-1. Write the code following `specs/dev.md`.
-2. Run `just build` (`specs/build.md`). Fix what fails.
-3. Commit, then have the `reviewer` subagent review it (`.claude/agents/reviewer.md`). Tell it what the change is for and
-   what is left out on purpose. From the second round, also give it the last commit it reviewed and its earlier findings
-   with what became of each. Continue the same reviewer with `SendMessage` instead of starting a new one. Fix every
-   Important finding. Fix Nits only when they noticeably improve the code.
+## Flujo de trabajo
+- Una funcionalidad: `/feature <idea>`. Un bug: `/bug-fix <issue de Sentry o de GitHub>`.
+- Todo cambio pasa por un pull request desde su propia rama.
+- Las ramas son `<type>/<slug>`. Los mensajes de commit y los títulos de PR siguen Conventional Commits. El cuerpo del
+  PR sigue `.github/pull_request_template.md`.
+- Una rama tiene un solo commit hasta que su PR está abierto: amend y force-push. Con el PR abierto, agrega commits
+  nuevos.
+- Pregunta antes de hacer push. Nunca hagas merge de un pull request.
 
-## Answering CodeRabbit
-CodeRabbit reviews every pull request (`.coderabbit.yaml`). While the repo has fewer than 10 stars, it only reviews when
-someone comments `@coderabbitai review` on the PR. If it answers that the review failed, or that it already reviewed the
-last commit, comment `@coderabbitai full review`.
-- Read all of it: the threads (`gh api --paginate repos/{owner}/{repo}/pulls/<number>/comments`) and each review's body
-  (`gh pr view <number> --comments`). Findings outside the diff appear only in the body.
-- Check each finding against the branch's latest commit. CodeRabbit may have reviewed an older one.
-- For each finding, say whether it holds and what you'd do: fix it, or decline it with a reason. Act on the person's
-  answer.
-- A fix to behavior comes with a test that fails without it. Run `just build` before pushing the new commit.
-- Show each reply before posting it. Reply on the finding's thread, or in the PR conversation for a finding in a review
-  body. CodeRabbit resolves the threads it sees fixed. When the person declines an inline finding, reply with the reason,
-  then post `@coderabbitai resolve` alone as a second reply on that thread.
+## Escribir código
+Repite hasta 3 veces, hasta que una revisión no encuentre nada que valga la pena arreglar:
+1. Escribe el código siguiendo `specs/dev.md`.
+2. Corre `just build` (`specs/build.md`). Arregla lo que falle.
+3. Haz commit y pide al subagente `reviewer` que lo revise (`.claude/agents/reviewer.md`). Dile para qué es el cambio y
+   qué queda fuera a propósito. Desde la segunda ronda, dale también el último commit que revisó y sus hallazgos
+   anteriores con lo que pasó con cada uno. Continúa con el mismo reviewer usando `SendMessage` en lugar de empezar uno
+   nuevo. Arregla todos los hallazgos Important. Arregla los Nits solo cuando mejoren el código de forma notable.
 
-## Deployment
-Read `specs/deployment.md` before changing CI, `render.yaml`, migrations or environment variables, and when debugging
-production.
+## Responder a CodeRabbit
+CodeRabbit revisa cada pull request (`.coderabbit.yaml`). Mientras el repo tenga menos de 10 estrellas, solo revisa
+cuando alguien comenta `@coderabbitai review` en el PR. Si contesta que la revisión falló, o que ya revisó el último
+commit, comenta `@coderabbitai full review`.
+- Lee todo: los hilos (`gh api --paginate repos/{owner}/{repo}/pulls/<number>/comments`) y el cuerpo de cada revisión
+  (`gh pr view <number> --comments`). Los hallazgos fuera del diff solo aparecen en el cuerpo.
+- Revisa cada hallazgo contra el último commit de la rama. CodeRabbit pudo haber revisado uno anterior.
+- Para cada hallazgo, di si se sostiene y qué harías: arreglarlo, o rechazarlo con una razón. Actúa según lo que
+  responda la persona.
+- Un arreglo de comportamiento viene con una prueba que falla sin él. Corre `just build` antes de hacer push del commit
+  nuevo.
+- Muestra cada respuesta antes de publicarla. Responde en el hilo del hallazgo, o en la conversación del PR si el
+  hallazgo está en el cuerpo de una revisión. CodeRabbit resuelve los hilos que ve arreglados. Cuando la persona rechaza
+  un hallazgo en línea, responde con la razón y luego publica `@coderabbitai resolve` solo, como segunda respuesta en
+  ese hilo.
+
+## Despliegue
+Lee `specs/deployment.md` antes de cambiar el CI, `render.yaml`, las migraciones o las variables de entorno, y cuando
+estés depurando producción.
