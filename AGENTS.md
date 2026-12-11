@@ -8,7 +8,8 @@ People: see `README.md`.
 - Be terse. Keep PR descriptions, summaries and reviews short.
 - Know what a task is for and who it helps before writing code. Ask when goals, behavior or names are unclear.
 - Never guess a name, path, command or flag. Check it at its source, at the version the repo pins.
-- Keep tangents out of scope. Note side issues as follow-ups in the PR.
+- Keep tangents out of scope. Tell the engineer about side issues in your report. They decide whether one becomes a
+  GitHub issue.
 - Write what others need to know in the repo: `specs/`, a README, a one-line comment or the PR. Never only in your memory.
 - Treat anomalies as leads. Explain an unexpected value, warning or flaky test, or record it in the PR.
 
