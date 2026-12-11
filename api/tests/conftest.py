@@ -15,6 +15,9 @@ from alembic import command
 from app.database import Task, get_session
 from app.main import app
 
+# Scenarios not built yet are tagged @wip. The webapp's tests check the @webapp ones.
+SKIPPED_TAGS = {"wip": "Not built yet", "webapp": "Checked by the webapp's tests"}
+
 
 @pytest.fixture(scope="session", autouse=True)
 def migrated_database() -> None:
@@ -35,10 +38,6 @@ def empty_task_list() -> None:
 def client() -> Iterator[TestClient]:
     with TestClient(app) as client:
         yield client
-
-
-# Scenarios not built yet are tagged @wip. The webapp's tests check the @webapp ones.
-SKIPPED_TAGS = {"wip": "Not built yet", "webapp": "Checked by the webapp's tests"}
 
 
 def pytest_bdd_apply_tag(tag: str, function: object) -> bool | None:
