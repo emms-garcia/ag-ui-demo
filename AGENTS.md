@@ -48,8 +48,8 @@ last commit, comment `@coderabbitai full review`.
   answer.
 - A fix to behavior comes with a test that fails without it. Run `just build` before pushing the new commit.
 - Show each reply before posting it. Reply on the finding's thread, or in the PR conversation for a finding in a review
-  body. CodeRabbit resolves the threads it sees fixed. When the person declines a finding, reply with the reason, then
-  post `@coderabbitai resolve` alone as a second reply on that thread.
+  body. CodeRabbit resolves the threads it sees fixed. When the person declines an inline finding, reply with the reason,
+  then post `@coderabbitai resolve` alone as a second reply on that thread.
 
 ## Deployment
 Read `specs/deployment.md` before changing CI, `render.yaml`, migrations or environment variables, and when debugging
