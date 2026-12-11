@@ -15,35 +15,35 @@ describeFeature(
     BeforeEachScenario(resetAgent);
     AfterEachScenario(cleanup);
 
-    Scenario("Typing a task in the box", ({ When, Then, And }) => {
-      When('I type "buy milk" in the box and press Enter', async () => {
+    Scenario("Escribir una tarea en la caja", ({ When, Then, And }) => {
+      When('escribo "comprar leche" en la caja y presiono Enter', async () => {
         render(<TaskList />);
-        respondWith({ id: 1, title: "buy milk", done: false });
-        await userEvent.type(screen.getByPlaceholderText("Add a task"), "buy milk{Enter}");
+        respondWith({ id: 1, title: "comprar leche", done: false });
+        await userEvent.type(screen.getByPlaceholderText("Agrega una tarea"), "comprar leche{Enter}");
       });
-      Then('my list shows "buy milk"', async () => {
-        expect(await screen.findByText("buy milk")).toBeInTheDocument();
+      Then('mi lista muestra "comprar leche"', async () => {
+        expect(await screen.findByText("comprar leche")).toBeInTheDocument();
       });
-      And("the box is empty", () => {
-        expect(screen.getByPlaceholderText("Add a task")).toHaveValue("");
+      And("la caja está vacía", () => {
+        expect(screen.getByPlaceholderText("Agrega una tarea")).toHaveValue("");
       });
     });
 
-    Scenario("Done tasks are crossed out", ({ Given, Then, And }) => {
-      Given('my list has "buy milk" and the done "call the dentist"', () => {
+    Scenario("Las tareas hechas aparecen tachadas", ({ Given, Then, And }) => {
+      Given('que mi lista tiene "comprar leche" y la tarea hecha "llamar al dentista"', () => {
         agent.state = {
           tasks: [
-            { id: 1, title: "buy milk", done: false },
-            { id: 2, title: "call the dentist", done: true },
+            { id: 1, title: "comprar leche", done: false },
+            { id: 2, title: "llamar al dentista", done: true },
           ],
         };
         render(<TaskList />);
       });
-      Then('"call the dentist" is crossed out', () => {
-        expect(screen.getByText("call the dentist")).toHaveClass("line-through");
+      Then('"llamar al dentista" aparece tachada', () => {
+        expect(screen.getByText("llamar al dentista")).toHaveClass("line-through");
       });
-      And('"buy milk" is not crossed out', () => {
-        expect(screen.getByText("buy milk")).not.toHaveClass("line-through");
+      And('"comprar leche" no aparece tachada', () => {
+        expect(screen.getByText("comprar leche")).not.toHaveClass("line-through");
       });
     });
   },

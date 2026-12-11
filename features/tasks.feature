@@ -1,39 +1,40 @@
-Feature: Tasks
-  As someone with a lot to do
-  I want to manage my tasks from the list or by chatting with an agent
-  So that I can keep track of them the way that suits me at the moment
+# language: es
+Característica: Tareas
+  Como alguien con mucho por hacer
+  Quiero manejar mis tareas desde la lista o platicando con un agente
+  Para llevar el control de la forma que más me acomode en el momento
 
-  Scenario: Adding a task from the list
-    When I add "buy milk" from the list
-    Then my list shows "buy milk"
-
-  @webapp
-  Scenario: Typing a task in the box
-    When I type "buy milk" in the box and press Enter
-    Then my list shows "buy milk"
-    And the box is empty
+  Escenario: Agregar una tarea desde la lista
+    Cuando agrego "comprar leche" desde la lista
+    Entonces mi lista muestra "comprar leche"
 
   @webapp
-  Scenario: Done tasks are crossed out
-    Given my list has "buy milk" and the done "call the dentist"
-    Then "call the dentist" is crossed out
-    And "buy milk" is not crossed out
+  Escenario: Escribir una tarea en la caja
+    Cuando escribo "comprar leche" en la caja y presiono Enter
+    Entonces mi lista muestra "comprar leche"
+    Y la caja está vacía
 
-  Scenario: Adding a task through the agent
-    When I ask the agent to add "call the dentist"
-    Then my list shows "call the dentist"
+  @webapp
+  Escenario: Las tareas hechas aparecen tachadas
+    Dado que mi lista tiene "comprar leche" y la tarea hecha "llamar al dentista"
+    Entonces "llamar al dentista" aparece tachada
+    Y "comprar leche" no aparece tachada
 
-  Scenario: Completing a task through the agent
-    Given the agent added "call the dentist"
-    When I ask the agent to complete "call the dentist"
-    Then "call the dentist" is done
+  Escenario: Agregar una tarea con el agente
+    Cuando le pido al agente que agregue "llamar al dentista"
+    Entonces mi lista muestra "llamar al dentista"
 
-  Scenario: Deleting a task through the agent
-    Given the agent added "call the dentist"
-    When I ask the agent to delete "call the dentist"
-    Then my list is empty
+  Escenario: Completar una tarea con el agente
+    Dado que el agente agregó "llamar al dentista"
+    Cuando le pido al agente que complete "llamar al dentista"
+    Entonces "llamar al dentista" está hecha
 
-  Scenario: The agent sees the tasks added from the list
-    Given I added "buy milk" from the list
-    When I send the agent a message
-    Then the agent sees "buy milk"
+  Escenario: Borrar una tarea con el agente
+    Dado que el agente agregó "llamar al dentista"
+    Cuando le pido al agente que borre "llamar al dentista"
+    Entonces mi lista está vacía
+
+  Escenario: El agente ve las tareas agregadas desde la lista
+    Dado que agregué "comprar leche" desde la lista
+    Cuando le mando un mensaje al agente
+    Entonces el agente ve "comprar leche"

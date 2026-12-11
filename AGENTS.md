@@ -17,6 +17,8 @@ People: see `README.md`.
 - `specs/product.md`: what the app is for, its rules and what's out of scope. It decides what the app should do.
   Change it only with a person's approval, in the same pull request as the change that needs it.
 - `features/`: the spec by example, as Gherkin scenarios. Rules in `specs/gherkin_rules.md`.
+- `specs/product.md`, `specs/gherkin_rules.md` and the scenarios are in Spanish, like the app's text. Everything else,
+  code and comments included, is in English.
 - `api/`: FastAPI with a LangGraph agent served over AG-UI, on Postgres with SQLAlchemy and Alembic.
 - `ui/`: Next.js with CopilotKit. The task list and the chat. It reaches the API through its own `/api/*` routes.
 - Production: the API on Render, the webapp on Vercel, errors in Sentry (`specs/deployment.md`).

@@ -35,48 +35,48 @@ def task_id(client: TestClient, title: str) -> int:
     return next(task["id"] for task in client.get("/tasks").json() if task["title"] == title)
 
 
-@given(parsers.parse('I added "{title}" from the list'))
-@when(parsers.parse('I add "{title}" from the list'))
+@given(parsers.parse('que agregué "{title}" desde la lista'))
+@when(parsers.parse('agrego "{title}" desde la lista'))
 def add_from_the_list(client: TestClient, title: str) -> None:
     client.post("/tasks", json={"title": title}).raise_for_status()
 
 
-@given(parsers.parse('the agent added "{title}"'))
-@when(parsers.parse('I ask the agent to add "{title}"'))
+@given(parsers.parse('que el agente agregó "{title}"'))
+@when(parsers.parse('le pido al agente que agregue "{title}"'))
 def ask_to_add(agent: Agent, title: str) -> None:
     agent.run(tool_call("add_task", title=title))
 
 
-@when(parsers.parse('I ask the agent to complete "{title}"'))
+@when(parsers.parse('le pido al agente que complete "{title}"'))
 def ask_to_complete(agent: Agent, client: TestClient, title: str) -> None:
     agent.run(tool_call("complete_task", task_id=task_id(client, title)))
 
 
-@when(parsers.parse('I ask the agent to delete "{title}"'))
+@when(parsers.parse('le pido al agente que borre "{title}"'))
 def ask_to_delete(agent: Agent, client: TestClient, title: str) -> None:
     agent.run(tool_call("delete_task", task_id=task_id(client, title)))
 
 
-@when("I send the agent a message", target_fixture="agent_state")
+@when("le mando un mensaje al agente", target_fixture="agent_state")
 def send_a_message(agent: Agent) -> dict:
     return agent.run()
 
 
-@then(parsers.parse('my list shows "{title}"'))
+@then(parsers.parse('mi lista muestra "{title}"'))
 def list_shows(client: TestClient, title: str) -> None:
     assert [task["title"] for task in client.get("/tasks").json()] == [title]
 
 
-@then(parsers.parse('"{title}" is done'))
+@then(parsers.parse('"{title}" está hecha'))
 def is_done(client: TestClient, title: str) -> None:
     assert next(task["done"] for task in client.get("/tasks").json() if task["title"] == title)
 
 
-@then("my list is empty")
+@then("mi lista está vacía")
 def list_is_empty(client: TestClient) -> None:
     assert client.get("/tasks").json() == []
 
 
-@then(parsers.parse('the agent sees "{title}"'))
+@then(parsers.parse('el agente ve "{title}"'))
 def agent_sees(agent_state: dict, title: str) -> None:
     assert [task.title for task in agent_state["tasks"]] == [title]

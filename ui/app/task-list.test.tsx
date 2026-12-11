@@ -10,24 +10,24 @@ describe("TaskList", () => {
   afterEach(cleanup);
 
   it("loads the tasks into the list", async () => {
-    respondWith([{ id: 1, title: "buy milk", done: false }]);
+    respondWith([{ id: 1, title: "comprar leche", done: false }]);
     render(<TaskList />);
-    expect(await screen.findByText("buy milk")).toBeInTheDocument();
+    expect(await screen.findByText("comprar leche")).toBeInTheDocument();
     expect(fetch).toHaveBeenCalledWith("/api/tasks");
   });
 
   it("says when there are no tasks", () => {
     render(<TaskList />);
-    expect(screen.getByText(/No tasks yet/)).toBeInTheDocument();
+    expect(screen.getByText(/Todavía no hay tareas/)).toBeInTheDocument();
   });
 
   it("disables Add until there is a title", async () => {
     render(<TaskList />);
-    const add = screen.getByRole("button", { name: "Add" });
+    const add = screen.getByRole("button", { name: "Agregar" });
     expect(add).toBeDisabled();
-    await userEvent.type(screen.getByPlaceholderText("Add a task"), "   ");
+    await userEvent.type(screen.getByPlaceholderText("Agrega una tarea"), "   ");
     expect(add).toBeDisabled();
-    await userEvent.type(screen.getByPlaceholderText("Add a task"), "buy milk");
+    await userEvent.type(screen.getByPlaceholderText("Agrega una tarea"), "comprar leche");
     expect(add).toBeEnabled();
   });
 
@@ -35,17 +35,17 @@ describe("TaskList", () => {
     render(<TaskList />);
     let respond: (task: unknown) => void = () => {};
     vi.stubGlobal("fetch", vi.fn(() => new Promise((resolve) => (respond = (task) => resolve({ json: () => task })))));
-    await userEvent.type(screen.getByPlaceholderText("Add a task"), "buy milk{Enter}");
-    act(() => agent.setState({ tasks: [{ id: 1, title: "call the dentist", done: false }] }));
-    await act(async () => respond({ id: 2, title: "buy milk", done: false }));
-    expect(screen.getByText("call the dentist")).toBeInTheDocument();
-    expect(screen.getByText("buy milk")).toBeInTheDocument();
+    await userEvent.type(screen.getByPlaceholderText("Agrega una tarea"), "comprar leche{Enter}");
+    act(() => agent.setState({ tasks: [{ id: 1, title: "llamar al dentista", done: false }] }));
+    await act(async () => respond({ id: 2, title: "comprar leche", done: false }));
+    expect(screen.getByText("llamar al dentista")).toBeInTheDocument();
+    expect(screen.getByText("comprar leche")).toBeInTheDocument();
   });
 
   it("adds a task before the list has loaded", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockReturnValueOnce(new Promise(() => {})).mockResolvedValue({ json: () => ({ id: 1, title: "buy milk", done: false }) }));
+    vi.stubGlobal("fetch", vi.fn().mockReturnValueOnce(new Promise(() => {})).mockResolvedValue({ json: () => ({ id: 1, title: "comprar leche", done: false }) }));
     render(<TaskList />);
-    await userEvent.type(screen.getByPlaceholderText("Add a task"), "buy milk{Enter}");
-    expect(await screen.findByText("buy milk")).toBeInTheDocument();
+    await userEvent.type(screen.getByPlaceholderText("Agrega una tarea"), "comprar leche{Enter}");
+    expect(await screen.findByText("comprar leche")).toBeInTheDocument();
   });
 });
