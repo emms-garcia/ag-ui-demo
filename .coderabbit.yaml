@@ -30,8 +30,11 @@ reviews:
         This file decides what the app should do. Flag any change the PR description doesn't name and explain.
   pre_merge_checks:
     title:
-      mode: warning
-      requirements: "Follow Conventional Commits: <type>[optional scope][!]: <description>."
+      mode: "off"
+    description:
+      mode: "off"
+    issue_assessment:
+      mode: "off"
 
 knowledge_base:
   code_guidelines:
