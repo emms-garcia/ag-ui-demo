@@ -6,10 +6,13 @@ import type { Task } from "../app/task-list";
 type Listener = () => void;
 const listeners = new Set<Listener>();
 
+type State = { tasks?: Task[] };
+
 // A stand-in for the agent behind useAgent. Setting its state re-renders the components that use it.
 export const agent = {
-  state: { tasks: [] as Task[] },
-  setState(state: { tasks: Task[] }) {
+  // CopilotKit's agent also starts with an empty state.
+  state: {} as State,
+  setState(state: State) {
     agent.state = state;
     listeners.forEach((listener) => listener());
   },
@@ -31,6 +34,6 @@ export function respondWith(body: unknown) {
 }
 
 export function resetAgent() {
-  agent.state = { tasks: [] };
+  agent.state = {};
   respondWith([]);
 }

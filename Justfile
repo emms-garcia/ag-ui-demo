@@ -31,14 +31,14 @@ api: migrate
 ui:
     npm run dev
 
-# Run the API's tests with optional pytest arguments
+# Run the API's tests with the coverage gate, or only the given pytest arguments without it
 [working-directory('api')]
 test *args: db
-    uv run pytest {{ args }}
+    uv run pytest {{ if args == "" { "--cov" } else { args } }}
 
 # Check the API's linting, formatting and types, and the webapp's linting
 lint:
-    cd api && uv run ruff check . && uv run ruff format --check . && uv run pyright app
+    cd api && uv run ruff check . && uv run ruff format --check . && uv run pyright --warnings app
     cd ui && npm run lint
 
 # Fix what ruff can fix and format the API's code
@@ -46,7 +46,7 @@ lint:
 fix:
     uv run ruff check --fix . && uv run ruff format .
 
-# Run the webapp's unit tests
+# Run the webapp's tests with the coverage gate
 [working-directory('ui')]
 ui-test:
     npm test

@@ -31,3 +31,5 @@
 - In parametrized pytest tests, put each id next to its value with `pytest.param(..., id=...)`.
 - No blank lines between the statements of a test.
 - Every new test must fail when the code it checks is wrong. Break the code once to see it fail.
+- Coverage stays at 100% of lines and branches (`specs/build.md`). Cover new code with a scenario or a unit test, not
+  with an exclusion.

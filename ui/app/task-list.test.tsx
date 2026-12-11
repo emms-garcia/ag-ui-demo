@@ -41,4 +41,11 @@ describe("TaskList", () => {
     expect(screen.getByText("call the dentist")).toBeInTheDocument();
     expect(screen.getByText("buy milk")).toBeInTheDocument();
   });
+
+  it("adds a task before the list has loaded", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockReturnValueOnce(new Promise(() => {})).mockResolvedValue({ json: () => ({ id: 1, title: "buy milk", done: false }) }));
+    render(<TaskList />);
+    await userEvent.type(screen.getByPlaceholderText("Add a task"), "buy milk{Enter}");
+    expect(await screen.findByText("buy milk")).toBeInTheDocument();
+  });
 });

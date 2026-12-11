@@ -9,7 +9,8 @@ from app.agent.graph import build_graph
 from app.config import settings
 from app.routers import tasks
 
-if settings.sentry_dsn:
+# Tests never report to Sentry.
+if settings.sentry_dsn:  # pragma: no cover
     sentry_sdk.init(
         dsn=settings.sentry_dsn,
         environment=settings.environment,
