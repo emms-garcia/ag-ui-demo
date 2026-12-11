@@ -21,6 +21,8 @@ Bug: $ARGUMENTS
 ## 2. Find the root cause
 - Read the code at the failing line, then work back to why the data looks like that. A null is a symptom. Find what
   wrote it, and whether other code paths do the same.
+- Check the expected behavior against `specs/product.md` and `features/`. When fixing it would change what the product
+  promises, it's a feature, not a bug: say so and stop.
 - Explain the root cause in two or three sentences and propose the fix, including what happens to data production already
   has. **Wait for the engineer to agree before writing code.**
 

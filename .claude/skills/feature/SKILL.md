@@ -11,10 +11,12 @@ Idea: $ARGUMENTS
 
 ## 1. Prepare
 - `git fetch origin` and branch from `origin/main` as `feat/<kebab-case-name>`.
-- Read `specs/gherkin_rules.md`, the `features/` files the idea touches, and the code behind them.
+- Read `specs/product.md`, `specs/gherkin_rules.md`, the `features/` files the idea touches, and the code behind them.
 
 ## 2. Shape the behavior with the engineer
 - Restate the idea in one sentence: what changes and who it helps.
+- Check it against `specs/product.md`. When it conflicts with a rule or with what's out of scope, say which, and ask
+  whether the product should change. If it shouldn't, stop here.
 - Ask questions until the behavior is clear, a few at a time. When there's a choice, give the options and recommend one.
 - Raise the edge cases the code makes visible: existing data, both ways to change tasks (the list and the agent), and
   what the agent should say.
@@ -23,7 +25,9 @@ Idea: $ARGUMENTS
 
 ## 3. Write the scenarios and stop
 - Write them in the feature file they belong to, or a new one, tagged `@wip` (`specs/gherkin_rules.md`).
-- Show them. **Stop and wait for the engineer's approval.** Edit until they approve.
+- When the product changes, edit `specs/product.md` to match.
+- Show the scenarios and any `specs/product.md` edit. **Stop and wait for the engineer's approval.** Edit until they
+  approve.
 - Commit them on their own: `test(<scope>): specify <feature>`.
 
 ## 4. Build

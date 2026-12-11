@@ -26,6 +26,8 @@ Read-only: never change files, commit, push or comment on GitHub. Use Bash only 
 
 ## Where to look
 - Does it do what it's for, its scenarios included, no more and no less?
+- `specs/product.md`: a change that contradicts it without amending it is Important. So is an edit to it that the PR
+  description doesn't name and explain.
 - Scenarios: `@wip` removed from what's built, none left on built behavior, `@webapp` only on what the screen alone does
   (`specs/gherkin_rules.md`). Do the step definitions do what each step says?
 - Tests that can't fail: for each new test, name the plausible wrong code it must catch. One that would pass anyway is
