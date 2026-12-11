@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: tasks
+    ports:
+      - "127.0.0.1:5433:5432"
+    configs:
+      - source: create-test-database
+        target: /docker-entrypoint-initdb.d/create-test-database.sql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 1s
+      retries: 30
+    volumes:
+      - postgres:/var/lib/postgresql/data
+
+configs:
+  create-test-database:
+    content: CREATE DATABASE tasks_test;
+
+volumes:
+  postgres:

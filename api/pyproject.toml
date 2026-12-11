@@ -1,0 +1,40 @@
+[project]
+name = "ag-ui-demo-api"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "ag-ui-langgraph>=0.1.0",
+    "alembic>=1.20.1",
+    "fastapi>=0.167.0",
+    "langchain-groq>=1.2.1",
+    "langgraph>=1.3.2",
+    "psycopg[binary]>=3.3.10",
+    "pydantic-settings>=2.16.4",
+    "sentry-sdk[fastapi]>=3.1.0",
+    "sqlalchemy>=2.1.10",
+    "uvicorn>=0.56.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "pytest-bdd>=9.0.1",
+    "ruff>=0.17.7",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+bdd_features_base_dir = "../features"
+
+[tool.ruff]
+line-length = 119
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "I", "UP", "B", "SIM", "RUF", "DTZ", "ANN"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ANN"]
+"alembic/**" = ["ANN"]
