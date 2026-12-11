@@ -18,7 +18,7 @@ def list_tasks() -> str:
 def add_task(title: str) -> str:
     """Add a task with the given title."""
     with get_session() as session:
-        task = Task(user_id=current_user_id(), title=title, created_at=datetime.now(UTC))
+        task = Task(user_id=current_user_id(), title=title)
         session.add(task)
         session.commit()
         return f"Se agregó la tarea {task.id}: {task.title}"

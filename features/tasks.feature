@@ -29,6 +29,11 @@ Característica: Tareas
     Cuando le pido al agente que complete "llamar al dentista"
     Entonces "llamar al dentista" está hecha
 
+  Escenario: Completar con el agente una tarea agregada desde la lista
+    Dado que agregué "comprar leche" desde la lista
+    Cuando le pido al agente que complete "comprar leche"
+    Entonces "comprar leche" está hecha
+
   Escenario: Borrar una tarea con el agente
     Dado que el agente agregó "llamar al dentista"
     Cuando le pido al agente que borre "llamar al dentista"
