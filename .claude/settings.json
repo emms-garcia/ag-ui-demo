@@ -1,4 +1,5 @@
 {
+  "language": "spanish",
   "enabledMcpjsonServers": [
     "sentry"
   ],
