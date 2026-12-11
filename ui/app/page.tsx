@@ -29,11 +29,12 @@ const CHAT_LABELS = {
 export default function Home() {
   return (
     <CopilotKit runtimeUrl="/api/copilotkit" enableInspector={false}>
-      <main className="grid h-screen grid-cols-2">
+      {/* One row as tall as the screen, so the list and the chat each scroll instead of the page. */}
+      <main className="grid h-screen grid-cols-2 grid-rows-1">
         <TaskList />
         <CopilotChat
           agentId="tasks"
-          className="h-full border-l"
+          className="h-full min-h-0 border-l"
           labels={CHAT_LABELS}
         />
       </main>
