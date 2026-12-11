@@ -41,7 +41,7 @@ Bug: $ARGUMENTS
 ## 5. Abrir el pull request
 - Junta la rama en un solo commit con un asunto `fix(<scope>): ...`.
 - Pregunta antes de hacer push. Luego abre el PR con `gh`, con el cuerpo de `.github/pull_request_template.md`, en
-  inglés. La descripción nombra el issue de Sentry y la causa raíz. Testing muestra el escenario fallando antes del
+  español. La descripción nombra el issue de Sentry y la causa raíz. Pruebas muestra el escenario fallando antes del
   arreglo y pasando después. Agrega `Fixes #<number>` para un issue de GitHub.
 - Deja el issue de Sentry como está. La persona lo resuelve cuando el arreglo ya esté desplegado.
 - Comenta `@coderabbitai review` en el PR para empezar la revisión de CodeRabbit. Cuando llegue, respóndela

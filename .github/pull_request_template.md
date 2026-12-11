@@ -1,23 +1,23 @@
 <!--
-Branch: <type>/<slug>, such as feat/<slug> or fix/<slug>
-PR title and commit messages: <type>[optional scope][!]: <description>
-Follow https://www.conventionalcommits.org/en/v1.0.0/
+Rama: <type>/<slug>, como feat/<slug> o fix/<slug>
+Título del PR: <type>[scope opcional][!]: <descripción>
+Sigue https://www.conventionalcommits.org/es/v1.0.0/
 -->
 
-## Description
+## Descripción
 
-<!-- Short, concise description. -->
+<!-- Descripción corta y concisa. -->
 
-## Changes
+## Cambios
 
-<!-- Short list of changes. -->
+<!-- Lista corta de cambios. -->
 
-- <!-- Change summary. -->
+- <!-- Resumen del cambio. -->
 
 ## ELI5
 
-<!-- Simple explanation of what this changes. -->
+<!-- Explicación sencilla de lo que cambia. -->
 
-## Testing
+## Pruebas
 
-<!-- Briefly describe how this was tested, or why tests were not run. -->
+<!-- Cómo se probó, o por qué no se corrieron pruebas. -->

@@ -44,6 +44,7 @@ Solo lectura: nunca cambies archivos, ni hagas commit, push o comentarios en Git
   inglés (`AGENTS.md`, Idioma).
 
 ## Resultado
+Escribe tu reporte en español.
 1. Una o dos frases sobre para qué es el cambio y cómo lo hace.
 2. El conteo, como "1 Important, 2 Nits, 0 Pre-existing", o "Nada que arreglar".
 3. Cada hallazgo: severidad, `file:line`, qué se rompe y a quién afecta, y el arreglo. Respalda cada uno con su

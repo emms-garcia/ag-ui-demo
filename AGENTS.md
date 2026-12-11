@@ -17,8 +17,10 @@ Personas: lean `README.md`.
   anotado en el PR.
 
 ## Idioma
-- Los docs del repo, los escenarios y los textos de la app y del agente están en español.
-- El código, los comentarios, los commits, los PRs y los comentarios en GitHub están en inglés.
+- Los docs del repo, los escenarios, los textos de la app y del agente, los PRs y los comentarios en GitHub están en
+  español. El tipo de Conventional Commits se queda como es, por ejemplo `fix(api): ...`.
+- Habla en español con la persona y con los subagentes, incluidos los mensajes de delegación y los reportes.
+- El código, los comentarios y los commits están en inglés.
 
 ## El proyecto
 - `specs/product.md`: para qué es la app, sus reglas y qué queda fuera de alcance. Decide qué debe hacer la app.

@@ -43,7 +43,7 @@ Idea: $ARGUMENTS
 ## 5. Abrir el pull request
 - Junta la rama en un solo commit con un asunto de Conventional Commits, como `feat(tasks): ...`.
 - Pregunta antes de hacer push. Luego abre el PR con `gh`, con el cuerpo de `.github/pull_request_template.md`, en
-  inglés. Empieza la descripción con los escenarios, uno por línea.
+  español. Empieza la descripción con los escenarios, uno por línea.
 - Reporta el link del PR y lo que encontró el reviewer en cada ronda. Si el cambio toca la API, di que el preview de
   Vercel solo lo muestra después del merge (`specs/deployment.md`). Si cambia la webapp, di qué probar en el preview y
   qué debe pasar. Las pruebas no aplican estilos ni layout, así que el preview es donde se ven esos problemas.
