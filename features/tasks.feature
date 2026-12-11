@@ -7,6 +7,18 @@ Feature: Tasks
     When I add "buy milk" from the list
     Then my list shows "buy milk"
 
+  @webapp
+  Scenario: Typing a task in the box
+    When I type "buy milk" in the box and press Enter
+    Then my list shows "buy milk"
+    And the box is empty
+
+  @webapp
+  Scenario: Done tasks are crossed out
+    Given my list has "buy milk" and the done "call the dentist"
+    Then "call the dentist" is crossed out
+    And "buy milk" is not crossed out
+
   Scenario: Adding a task through the agent
     When I ask the agent to add "call the dentist"
     Then my list shows "call the dentist"

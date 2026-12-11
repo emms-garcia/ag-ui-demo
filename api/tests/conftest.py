@@ -37,9 +37,12 @@ def client() -> Iterator[TestClient]:
         yield client
 
 
+# Scenarios not built yet are tagged @wip. The webapp's tests check the @webapp ones.
+SKIPPED_TAGS = {"wip": "Not built yet", "webapp": "Checked by the webapp's tests"}
+
+
 def pytest_bdd_apply_tag(tag: str, function: object) -> bool | None:
-    # Scenarios not built yet are tagged @wip and skipped.
-    if tag == "wip":
-        pytest.mark.skip(reason="Not built yet")(function)
+    if tag in SKIPPED_TAGS:
+        pytest.mark.skip(reason=SKIPPED_TAGS[tag])(function)
         return True
     return None
