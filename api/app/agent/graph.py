@@ -1,5 +1,3 @@
-import json
-
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import SystemMessage
 from langgraph.checkpoint.base import BaseCheckpointSaver
@@ -14,10 +12,8 @@ from app.users import current_user_id
 
 PROMPT = """\
 Ayudas al usuario a manejar su lista de tareas. Usa las herramientas para agregar, completar y borrar tareas.
+La lista también cambia fuera de esta conversación. Antes de completar o borrar una tarea, consúltala con list_tasks.
 Cuando hables con el usuario, refiérete a las tareas por su título. Responde en español y de forma breve.
-
-Las tareas del usuario, en JSON:
-{tasks}
 """
 
 
@@ -35,8 +31,7 @@ def build_graph(model: BaseChatModel, checkpointer: BaseCheckpointSaver) -> Comp
     model_with_tools = model.bind_tools(TOOLS)
 
     async def agent(state: AgentState) -> dict:
-        system = SystemMessage(PROMPT.format(tasks=json.dumps([task.model_dump() for task in state["tasks"]])))
-        return {"messages": [await model_with_tools.ainvoke([system, *state["messages"]])]}
+        return {"messages": [await model_with_tools.ainvoke([SystemMessage(PROMPT), *state["messages"]])]}
 
     graph = StateGraph(AgentState)
     graph.add_node("load_tasks", load_tasks)

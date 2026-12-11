@@ -15,8 +15,10 @@
 - Todo cambio de esquema lleva una migración de Alembic: `just migration "<qué hace>"`. El modelo y la migración deben
   coincidir en tipos, nulabilidad y valores por defecto. El ORM confía en el modelo y Postgres confía en la migración.
 - Las tareas son de un usuario. Toda consulta filtra por `current_user_id()`.
-- Las herramientas del agente regresan una frase corta en español para el modelo. Una tarea que no existe es una
-  respuesta, no una excepción.
+- Las herramientas del agente regresan una frase corta en español para el modelo, o JSON cuando leen datos. Una tarea
+  que no existe es una respuesta, no una excepción.
+- El agente consulta la lista con `list_tasks`, no en su prompt. La lista también cambia fuera del chat, y el modelo le
+  creía más al historial que a una lista en el prompt.
 
 ## Webapp (`ui/`)
 - Next.js App Router con TypeScript y Tailwind. CopilotKit v2 (`@copilotkit/react-core/v2`).
