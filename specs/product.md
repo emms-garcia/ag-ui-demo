@@ -1,26 +1,27 @@
-# Product
-This file decides what the app should do. Scenarios in `features/` give examples of it. A change that conflicts with
-this file amends it in the same pull request, with a person's approval. Agents propose changes to it and never make them
-on their own.
+# Producto
+Este archivo decide qué debe hacer la app. Los escenarios en `features/` son ejemplos de eso. Un cambio que lo
+contradiga lo modifica en el mismo pull request, con la aprobación de una persona. Los agentes proponen cambios y nunca
+los hacen por su cuenta.
 
-## What it is
-A task list for one person. They manage it by typing in the list or by chatting with an agent, whichever suits them at
-the moment.
+## Qué es
+Una lista de tareas para una persona. La maneja escribiendo en la lista o platicando con un agente, lo que le acomode en
+el momento.
 
-## What it does
-- A task has a title and is either open or done.
-- The list and the agent are two ways to do the same things. The agent always sees the current list, including tasks
-  added from the list.
-- From the list, the person can add tasks. Through the agent, they can add, complete and delete them.
+## Qué hace
+- Una tarea tiene un título y está pendiente o hecha.
+- La lista y el agente son dos formas de hacer lo mismo. El agente siempre ve la lista actual, incluidas las tareas que
+  se agregaron desde la lista.
+- Desde la lista, la persona puede agregar tareas. Con el agente, puede agregarlas, completarlas y borrarlas.
 
-## Rules
-- A task belongs to its user. Nobody sees or changes another user's tasks.
-- The agent changes tasks only when the person asks it to. It never deletes a task on its own initiative.
-- The agent refers to tasks by their title, never by their id.
-- A title is 1 to 200 characters and isn't blank.
-- Tasks are kept. Conversations aren't. A reload, a restart or a deploy starts the chat over.
+## Reglas
+- Una tarea es de su usuario. Nadie ve ni cambia las tareas de otro usuario.
+- El agente solo cambia tareas cuando la persona se lo pide. Nunca borra una tarea por iniciativa propia.
+- El agente se refiere a las tareas por su título, nunca por su id.
+- Un título tiene de 1 a 200 caracteres y no está en blanco.
+- Las tareas se guardan. Las conversaciones no. Recargar la página, reiniciar la API o desplegar empieza el chat de
+  nuevo.
 
-## Out of scope for now
-- Sign-in and more than one user. The app has a single seeded user.
-- Priorities, due dates, reminders, recurring tasks and sharing.
-- Editing a task's title.
+## Fuera de alcance por ahora
+- Iniciar sesión y tener más de un usuario. La app tiene un solo usuario precargado.
+- Prioridades, fechas límite, recordatorios, tareas recurrentes y compartir tareas.
+- Editar el título de una tarea.

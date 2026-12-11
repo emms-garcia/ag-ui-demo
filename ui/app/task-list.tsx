@@ -31,12 +31,12 @@ export function TaskList() {
 
   return (
     <section className="flex flex-col gap-6 overflow-y-auto bg-zinc-50 p-10">
-      <h1 className="text-3xl font-semibold">Tasks</h1>
+      <h1 className="text-3xl font-semibold">Tareas</h1>
       <form onSubmit={addTask} className="flex gap-2">
         <input
           value={title}
           onChange={(event) => setTitle(event.target.value)}
-          placeholder="Add a task"
+          placeholder="Agrega una tarea"
           className="flex-1 rounded-lg border border-zinc-300 bg-white px-4 py-2 outline-none focus:border-zinc-500"
         />
         <button
@@ -44,7 +44,7 @@ export function TaskList() {
           disabled={!title.trim()}
           className="rounded-lg bg-zinc-900 px-5 py-2 font-medium text-white disabled:opacity-30"
         >
-          Add
+          Agregar
         </button>
       </form>
       <ul className="flex flex-col gap-2">
@@ -61,7 +61,7 @@ export function TaskList() {
           </li>
         ))}
       </ul>
-      {tasks.length === 0 && <p className="text-zinc-500">No tasks yet. Add one here or ask the agent.</p>}
+      {tasks.length === 0 && <p className="text-zinc-500">Todavía no hay tareas. Agrega una aquí o pídesela al agente.</p>}
     </section>
   );
 }

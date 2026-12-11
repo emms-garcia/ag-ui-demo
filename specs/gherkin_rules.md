@@ -1,24 +1,31 @@
-# Gherkin rules
-Scenarios in `features/` are the spec. People read them first, so they describe behavior, not implementation.
+# Reglas de Gherkin
+Los escenarios en `features/` son la especificación. La gente los lee primero, así que describen comportamiento, no
+implementación.
 
-## Files
-- One `Feature` per file, named in kebab-case, under `features/`.
-- Start each `Feature` with a user story: `As a ...`, `I want ...`, `So that ...`.
-- At most 12 scenarios per feature. Split the feature when it needs more.
-- Indent by 2 spaces. One blank line between scenarios. No blank lines between steps.
+## Idioma
+- Los escenarios se escriben en español, igual que el texto de la app. Cada archivo empieza con `# language: es`.
+- Las palabras clave son `Característica`, `Escenario`, `Dado`, `Cuando`, `Entonces` e `Y`.
 
-## Scenarios
-- One behavior per scenario. Each one runs on its own, with nothing left over from another.
-- Steps say what the person does and sees, never clicks, HTTP calls, SQL or class names.
-- Use concrete examples, such as "buy milk", not "a task".
-- `Given`, `When` and `Then` at most once each. Use `And` for more of the same.
-- Reuse the wording of existing steps (`grep -rn` the step definitions) before writing new ones.
-- A bug fix adds the scenario that reproduces the bug.
+## Archivos
+- Una `Característica` por archivo, con nombre en kebab-case, dentro de `features/`.
+- Cada `Característica` empieza con una historia de usuario: `Como ...`, `Quiero ...`, `Para ...`.
+- Máximo 12 escenarios por característica. Si necesita más, divídela.
+- Sangría de 2 espacios. Una línea en blanco entre escenarios. Ninguna entre pasos.
 
-## Tags
-- `@wip`: not built yet. Both test suites skip it. Tag the `Feature` of a new file, or each new `Scenario` in an existing
-  one. Remove the tag in the change that builds it. Never tag built behavior `@wip`.
-- `@webapp`: what only the screen does, such as what the list shows or what the form does. The webapp's tests check it, in
-  `ui/features/<feature>.test.tsx`. The API's tests skip it.
-- Without `@webapp`: what the API keeps, decides or answers. The API's tests check it, in `api/tests/test_<feature>.py`.
-- A scenario that needs both: split it into a `@webapp` one and one for the API.
+## Escenarios
+- Un comportamiento por escenario. Cada uno corre por su cuenta, sin depender de otro.
+- Los pasos dicen lo que la persona hace y ve, nunca clics, llamadas HTTP, SQL ni nombres de clases.
+- Usa ejemplos concretos, como "comprar leche", no "una tarea".
+- `Dado`, `Cuando` y `Entonces` máximo una vez cada uno. Usa `Y` para más de lo mismo.
+- Reutiliza la redacción de los pasos que ya existen (`grep -rn` en las definiciones de pasos) antes de escribir otros.
+- Un bug fix agrega el escenario que reproduce el bug.
+
+## Etiquetas
+- `@wip`: todavía no está construido. Las dos suites de pruebas lo saltan. Etiqueta la `Característica` de un archivo
+  nuevo, o cada `Escenario` nuevo en uno que ya existe. Quita la etiqueta en el cambio que lo construye. Nunca etiquetes
+  `@wip` algo ya construido.
+- `@webapp`: lo que solo hace la pantalla, como lo que muestra la lista o lo que hace el formulario. Lo revisan las
+  pruebas de la webapp, en `ui/features/<feature>.test.tsx`. Las pruebas de la API lo saltan.
+- Sin `@webapp`: lo que la API guarda, decide o responde. Lo revisan las pruebas de la API, en
+  `api/tests/test_<feature>.py`.
+- Un escenario que necesita las dos cosas se divide en uno `@webapp` y otro para la API.

@@ -1,22 +1,22 @@
 # ag-ui-demo
 
-A task list you manage by chatting with an agent: LangGraph behind AG-UI, with a CopilotKit webapp.
+Una lista de tareas que manejas platicando con un agente: LangGraph detrás de AG-UI, con una webapp de CopilotKit.
 
-## How we work here
-Engineers drive Claude Code with two commands. Run `claude` in the repo and type one:
+## Cómo trabajamos aquí
+Los ingenieros manejan Claude Code con dos comandos. Corre `claude` en el repo y escribe uno:
 
-- `/feature <idea>`: Claude asks about the behavior and writes it as scenarios in `features/`, tagged `@wip`. It waits
-  for your approval, builds them, has a reviewer subagent check the change, and opens a pull request.
-- `/bug-fix <Sentry issue or GitHub issue>`: Claude reads the error from Sentry, reproduces it as a failing scenario, fixes
-  it, has it reviewed, and opens a pull request.
+- `/feature <idea>`: Claude pregunta por el comportamiento y lo escribe como escenarios en `features/`, con la etiqueta
+  `@wip`. Espera tu aprobación, los construye, pide a un subagente reviewer que revise el cambio y abre un pull request.
+- `/bug-fix <issue de Sentry o de GitHub>`: Claude lee el error en Sentry, lo reproduce con un escenario que falla, lo
+  arregla, pide que lo revisen y abre un pull request.
 
-The spec comes first in both. You own what the app should do. `specs/product.md` says what it's for and what's out of
-scope, and `features/` gives examples. Claude proposes changes to them and writes the code.
-The rules for branches, commits and pull requests are in `AGENTS.md`, Workflow, for Claude and for anyone committing by
-hand.
+En los dos, la especificación va primero. Tú decides qué debe hacer la app. `specs/product.md` dice para qué es y qué
+queda fuera de alcance, y `features/` da ejemplos. Claude propone cambios a esos archivos y escribe el código.
+Las reglas de ramas, commits y pull requests están en `AGENTS.md`, Flujo de trabajo, para Claude y para quien haga
+commits a mano.
 
-Before the first run you need `gh auth login`, Docker running, `uv`, Node 26 and `just`. The first time `/bug-fix` reads
-Sentry, Claude Code asks you to sign in to it.
+Antes de la primera vez necesitas `gh auth login`, Docker corriendo, `uv`, Node 26 y `just`. La primera vez que
+`/bug-fix` lee Sentry, Claude Code te pide iniciar sesión.
 
-To run the app locally, put `GROQ_API_KEY=...` in `.env`, then run `just api` and `just ui` and open
-http://localhost:3000. `just` lists the other recipes.
+Para correr la app en local, pon `GROQ_API_KEY=...` en `.env`, corre `just api` y `just ui`, y abre
+http://localhost:3000. `just` lista las demás recetas.
