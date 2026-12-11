@@ -1,0 +1,28 @@
+{
+  "enabledMcpjsonServers": [
+    "sentry"
+  ],
+  "permissions": {
+    "allow": [
+      "Bash(just:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git fetch:*)",
+      "Bash(git merge-base:*)",
+      "Bash(git checkout -b:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(gh pr view:*)",
+      "Bash(gh pr diff:*)",
+      "Bash(gh pr checks:*)",
+      "Bash(gh issue view:*)",
+      "Bash(uv run:*)",
+      "Bash(npm test:*)",
+      "Bash(npx vitest:*)",
+      "mcp__sentry",
+      "mcp__claude_ai_Sentry"
+    ]
+  }
+}

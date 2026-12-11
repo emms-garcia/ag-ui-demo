@@ -1,0 +1,40 @@
+# ag-ui-demo
+A task list you manage by chatting with an agent. It shows how we work with Claude Code: the spec first, then the code,
+reviewed before every pull request.
+
+People: see `README.md`.
+
+# Agents
+- Be terse. Keep PR descriptions, summaries and reviews short.
+- Know what a task is for and who it helps before writing code. Ask when goals, behavior or names are unclear.
+- Never guess a name, path, command or flag. Check it at its source, at the version the repo pins.
+- Keep tangents out of scope. Note side issues as follow-ups in the PR.
+- Write what others need to know in the repo: `specs/`, a README, a one-line comment or the PR. Never only in your memory.
+- Treat anomalies as leads. Explain an unexpected value, warning or flaky test, or record it in the PR.
+
+## The project
+- `features/`: the spec, as Gherkin scenarios. Rules in `specs/gherkin_rules.md`.
+- `api/`: FastAPI with a LangGraph agent served over AG-UI, on Postgres with SQLAlchemy and Alembic.
+- `ui/`: Next.js with CopilotKit. The task list and the chat. It reaches the API through its own `/api/*` routes.
+- Production: the API on Render, the webapp on Vercel, errors in Sentry (`specs/deployment.md`).
+
+## Workflow
+- A feature: `/feature <idea>`. A bug: `/bug-fix <Sentry issue or GitHub issue>`.
+- Every change goes through a pull request from its own branch. `main` is protected.
+- Branches are `<type>/<slug>`. Commit subjects and PR titles follow Conventional Commits. PR bodies follow
+  `.github/pull_request_template.md`.
+- Keep a branch to one commit until its PR is open: amend and force-push. Once the PR is open, add new commits.
+- Ask before pushing. Never merge a pull request.
+
+## Writing code
+Loop up to 3 times, until a review finds nothing worth fixing:
+1. Write the code following `specs/dev.md`.
+2. Run `just build` (`specs/build.md`). Fix what fails.
+3. Commit, then have the `reviewer` subagent review it (`.claude/agents/reviewer.md`). Tell it what the change is for and
+   what is left out on purpose. From the second round, also give it the last commit it reviewed and its earlier findings
+   with what became of each. Continue the same reviewer with `SendMessage` instead of starting a new one. Fix every
+   Important finding. Fix Nits only when they noticeably improve the code.
+
+## Deployment
+Read `specs/deployment.md` before changing CI, `render.yaml`, migrations or environment variables, and when debugging
+production.

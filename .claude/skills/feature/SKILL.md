@@ -1,0 +1,40 @@
+---
+name: feature
+description: Shape a feature with the engineer as Gherkin scenarios, then build it, have it reviewed, and open a pull request.
+argument-hint: "[idea]"
+disable-model-invocation: true
+---
+
+# Build a feature, spec first
+
+Idea: $ARGUMENTS
+
+## 1. Prepare
+- `git fetch origin` and branch from `origin/main` as `feat/<kebab-case-name>`.
+- Read `specs/gherkin_rules.md`, the `features/` files the idea touches, and the code behind them.
+
+## 2. Shape the behavior with the engineer
+- Restate the idea in one sentence: what changes and who it helps.
+- Ask questions until the behavior is clear, a few at a time. When there's a choice, give the options and recommend one.
+- Raise the edge cases the code makes visible: existing data, both ways to change tasks (the list and the agent), and
+  what the agent should say.
+- Then outline: the user story, each scenario in one line, which ones are `@webapp`, and what changes in the database,
+  the API, the agent and the webapp.
+
+## 3. Write the scenarios and stop
+- Write them in the feature file they belong to, or a new one, tagged `@wip` (`specs/gherkin_rules.md`).
+- Show them. **Stop and wait for the engineer's approval.** Edit until they approve.
+- Commit them on their own: `test(<scope>): specify <feature>`.
+
+## 4. Build
+- Follow `AGENTS.md`, Writing code: write, `just build`, review, up to 3 rounds.
+- Build each scenario and remove its `@wip`. Step definitions go in `api/tests/test_<feature>.py`, and `@webapp` ones in
+  `ui/features/<feature>.test.tsx`.
+- A schema change gets a migration (`just migration`).
+
+## 5. Open the pull request
+- Squash the branch into one commit with a Conventional Commit subject, such as `feat(tasks): ...`.
+- Ask before pushing. Then open the PR with `gh`, its body from `.github/pull_request_template.md`. Start the Description
+  with the scenarios, one line each.
+- Report the PR link and what the reviewer found in each round. If the change touches the API, say the Vercel preview
+  only shows it once the PR is merged (`specs/deployment.md`).
