@@ -5,11 +5,10 @@ from dataclasses import dataclass
 import pytest
 from fastapi.testclient import TestClient
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
-from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph.state import CompiledStateGraph
 from pytest_bdd import given, parsers, scenarios, then, when
 
-from app.agent.graph import build_graph
+from app.agent.graph import build_checkpointer, build_graph
 from tests.fakes import ScriptedChatModel, tool_call
 
 scenarios("tasks.feature")
@@ -29,7 +28,7 @@ class Agent:
 @pytest.fixture
 def agent() -> Agent:
     model = ScriptedChatModel()
-    return Agent(model, build_graph(model, InMemorySaver()))
+    return Agent(model, build_graph(model, build_checkpointer()))
 
 
 def task_id(client: TestClient, title: str) -> int:

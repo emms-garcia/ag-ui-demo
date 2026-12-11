@@ -1,6 +1,8 @@
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import SystemMessage
 from langgraph.checkpoint.base import BaseCheckpointSaver
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.graph import START, MessagesState, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
@@ -24,6 +26,11 @@ class AgentState(MessagesState):
 def load_tasks(state: AgentState) -> dict:
     """Load the user's tasks into the state, which the webapp renders."""
     return {"tasks": users_tasks(current_user_id())}
+
+
+def build_checkpointer() -> InMemorySaver:
+    """Keep conversations in memory, loading back only LangGraph's safe types and TaskOut."""
+    return InMemorySaver(serde=JsonPlusSerializer(allowed_msgpack_modules=[TaskOut]))
 
 
 def build_graph(model: BaseChatModel, checkpointer: BaseCheckpointSaver) -> CompiledStateGraph:
