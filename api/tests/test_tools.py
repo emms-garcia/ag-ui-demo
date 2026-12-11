@@ -1,5 +1,4 @@
 from collections.abc import Iterator
-from datetime import UTC, datetime
 
 import pytest
 from langchain_core.tools import BaseTool
@@ -17,7 +16,7 @@ def others_task_id() -> Iterator[int]:
         other = User(name="Someone else")
         session.add(other)
         session.flush()
-        task = Task(user_id=other.id, title="their task", created_at=datetime.now(UTC))
+        task = Task(user_id=other.id, title="their task")
         session.add(task)
         session.commit()
         yield task.id
