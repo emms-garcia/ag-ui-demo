@@ -4,8 +4,8 @@
 default:
     @just --list
 
-# Everything CI runs: lint, the API's tests and the webapp's build
-build: lint test ui-build
+# Everything CI runs: lint, the API's and the webapp's tests, and the webapp's build
+build: lint test ui-test ui-build
 
 # Start the local Postgres
 db:
@@ -45,6 +45,11 @@ lint:
 [working-directory('api')]
 fix:
     uv run ruff check --fix . && uv run ruff format .
+
+# Run the webapp's unit tests
+[working-directory('ui')]
+ui-test:
+    npm test
 
 # Build the webapp as it ships, which also type-checks it
 [working-directory('ui')]
