@@ -1,8 +1,8 @@
-import { render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { cleanup, resetAgent, respondWith } from "../test/fake-agent";
+import { agent, resetAgent, respondWith } from "../test/fake-agent";
 import { TaskList } from "./task-list";
 
 describe("TaskList", () => {
@@ -29,5 +29,16 @@ describe("TaskList", () => {
     expect(add).toBeDisabled();
     await userEvent.type(screen.getByPlaceholderText("Add a task"), "buy milk");
     expect(add).toBeEnabled();
+  });
+
+  it("keeps what the agent added while a task was being added", async () => {
+    render(<TaskList />);
+    let respond: (task: unknown) => void = () => {};
+    vi.stubGlobal("fetch", vi.fn(() => new Promise((resolve) => (respond = (task) => resolve({ json: () => task })))));
+    await userEvent.type(screen.getByPlaceholderText("Add a task"), "buy milk{Enter}");
+    act(() => agent.setState({ tasks: [{ id: 1, title: "call the dentist", done: false }] }));
+    await act(async () => respond({ id: 2, title: "buy milk", done: false }));
+    expect(screen.getByText("call the dentist")).toBeInTheDocument();
+    expect(screen.getByText("buy milk")).toBeInTheDocument();
   });
 });

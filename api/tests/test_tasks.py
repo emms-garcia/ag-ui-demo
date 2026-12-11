@@ -9,7 +9,7 @@ from langgraph.graph.state import CompiledStateGraph
 from pytest_bdd import given, parsers, scenarios, then, when
 
 from app.agent.graph import build_graph
-from tests.scripted_model import ScriptedChatModel, tool_call
+from tests.fakes import ScriptedChatModel, tool_call
 
 scenarios("tasks.feature")
 
@@ -79,4 +79,4 @@ def list_is_empty(client: TestClient) -> None:
 
 @then(parsers.parse('the agent sees "{title}"'))
 def agent_sees(agent_state: dict, title: str) -> None:
-    assert [task["title"] for task in agent_state["tasks"]] == [title]
+    assert [task.title for task in agent_state["tasks"]] == [title]

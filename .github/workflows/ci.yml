@@ -26,5 +26,5 @@ jobs:
       - uses: extractions/setup-just@v4
       - run: npm ci
         working-directory: ui
-      # The same recipe as locally, Postgres in Docker included.
+      # The same recipe as locally. It runs Postgres in Docker.
       - run: just build

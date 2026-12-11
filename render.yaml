@@ -5,7 +5,7 @@ services:
     plan: free
     rootDir: api
     buildCommand: uv sync --locked --no-dev
-    # The free plan has no pre-deploy step, so migrations run on start.
+    # The free plan has no pre-deploy step. Migrations run on start instead.
     startCommand: .venv/bin/alembic upgrade head && .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /agent/health
     autoDeployTrigger: checksPass

@@ -1,13 +1,12 @@
-import { cleanup } from "@testing-library/react";
 import { useEffect, useReducer } from "react";
 import { vi } from "vitest";
 
-export type Task = { id: number; title: string; done: boolean };
+import type { Task } from "../app/task-list";
 
 type Listener = () => void;
 const listeners = new Set<Listener>();
 
-// A stand-in for the agent behind useAgent: setting its state re-renders whoever uses it.
+// A stand-in for the agent behind useAgent. Setting its state re-renders the components that use it.
 export const agent = {
   state: { tasks: [] as Task[] },
   setState(state: { tasks: Task[] }) {
@@ -35,5 +34,3 @@ export function resetAgent() {
   agent.state = { tasks: [] };
   respondWith([]);
 }
-
-export { cleanup };
