@@ -32,3 +32,11 @@ def test_completing_a_done_task_keeps_it_done(client: TestClient):
 
 def test_completing_another_users_task_is_not_found(client: TestClient, others_task_id: int):
     assert client.patch(f"/tasks/{others_task_id}", json={"done": True}).status_code == 404
+
+
+def test_deleting_a_missing_task_is_not_found(client: TestClient):
+    assert client.delete("/tasks/999").status_code == 404
+
+
+def test_deleting_another_users_task_is_not_found(client: TestClient, others_task_id: int):
+    assert client.delete(f"/tasks/{others_task_id}").status_code == 404
