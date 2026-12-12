@@ -8,14 +8,38 @@ export type Task = { id: number; title: string; done: boolean };
 export function TaskList() {
   const { agent } = useAgent({ agentId: "tasks" });
   const [title, setTitle] = useState("");
+  // Retrying bumps this, which loads the tasks again.
+  const [attempt, setAttempt] = useState(0);
+  // The list is loaded only once a load for the current agent and attempt has finished.
+  const [load, setLoad] = useState<{ agent: typeof agent; attempt: number; ok: boolean } | null>(null);
+  const loading = load?.agent === agent && load.attempt === attempt ? (load.ok ? "loaded" : "failed") : "loading";
   const tasks: Task[] = agent.state.tasks ?? [];
   const doneCount = tasks.filter((task) => task.done).length;
 
   useEffect(() => {
+    // CopilotKit swaps in the real agent once the runtime connects. A load for the agent it replaced is stale.
+    let stale = false;
     fetch("/api/tasks")
-      .then((response) => response.json())
-      .then((loaded: Task[]) => agent.setState({ ...agent.state, tasks: loaded }));
-  }, [agent]);
+      .then((response) => {
+        if (!response.ok) throw new Error(`Loading the tasks failed with ${response.status}`);
+        return response.json();
+      })
+      .then((loaded: Task[]) => {
+        if (stale) return;
+        agent.setState({ ...agent.state, tasks: loaded });
+        setLoad({ agent, attempt, ok: true });
+      })
+      .catch(() => {
+        if (!stale) setLoad({ agent, attempt, ok: false });
+      });
+    return () => {
+      stale = true;
+    };
+  }, [agent, attempt]);
+
+  function retry() {
+    setAttempt((count) => count + 1);
+  }
 
   async function addTask(event: FormEvent) {
     event.preventDefault();
@@ -65,7 +89,22 @@ export function TaskList() {
           </li>
         ))}
       </ul>
-      {tasks.length === 0 && <p className="text-zinc-500">Todavía no hay tareas. Agrega una aquí o pídesela al agente.</p>}
+      {loading === "loading" && tasks.length === 0 && (
+        <p role="status" className="text-zinc-500">
+          Cargando tus tareas…
+        </p>
+      )}
+      {loading === "failed" && (
+        <div role="alert" className="flex items-center gap-3 rounded-lg bg-red-50 px-4 py-3 text-red-800">
+          <p className="flex-1">No pude cargar tus tareas.</p>
+          <button type="button" onClick={retry} className="font-medium underline">
+            Reintentar
+          </button>
+        </div>
+      )}
+      {loading === "loaded" && tasks.length === 0 && (
+        <p className="text-zinc-500">Todavía no hay tareas. Agrega una aquí o pídesela al agente.</p>
+      )}
     </section>
   );
 }

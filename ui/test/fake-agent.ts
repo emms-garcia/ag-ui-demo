@@ -26,6 +26,24 @@ export const agent = {
   },
 };
 
+let current: typeof agent = agent;
+
+// CopilotKit hands out a stand-in agent until the runtime connects, then the real one, which starts empty.
+export function replaceAgent() {
+  const next: typeof agent = {
+    ...agent,
+    state: {},
+    setState(state: State) {
+      next.state = state;
+      listeners.forEach((listener) => listener());
+    },
+  };
+  act(() => {
+    current = next;
+    listeners.forEach((listener) => listener());
+  });
+}
+
 // What CopilotKit's agent tells its subscribers when the person sends a message.
 export function startRun() {
   act(() => subscribers.forEach((subscriber) => subscriber.onRunInitialized?.()));
@@ -39,14 +57,24 @@ export function useFakeAgent() {
       listeners.delete(rerender);
     };
   }, []);
-  return { agent };
+  return { agent: current };
 }
 
 export function respondWith(body: unknown) {
-  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ json: () => Promise.resolve(body) }));
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve(body) }));
+}
+
+// An error status, from the API or from the rewrite that reaches it.
+export function failToRespond() {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, json: () => Promise.resolve({}) }));
+}
+
+export function neverRespond() {
+  vi.stubGlobal("fetch", vi.fn().mockReturnValue(new Promise(() => {})));
 }
 
 export function resetAgent() {
   agent.state = {};
+  current = agent;
   respondWith([]);
 }
