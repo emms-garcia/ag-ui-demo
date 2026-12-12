@@ -37,7 +37,8 @@ Solo lectura: nunca cambies archivos, ni hagas commit, push o comentarios en Git
 - Controles de la webapp: cada uno tiene un nombre accesible, y los relacionados van en un grupo con etiqueta.
 - Exclusiones de cobertura: un `# pragma: no cover` o una entrada nueva en `coverage.exclude` necesita una razón real, y
   el código excluido debe ser lo más pequeño posible. Mejor una prueba.
-- Cambios de esquema: una migración que coincide con el modelo, se revierte limpia y maneja las filas que ya existen.
+- Cambios de esquema: una migración que coincide con el modelo, se revierte limpia, maneja las filas que ya existen y
+  funciona mientras la API anterior sigue sirviendo (`specs/dev.md`).
 - Código sin usar, formas más simples de escribirlo y diferencias con `specs/dev.md`.
 - Docs desactualizados: ¿`AGENTS.md`, `specs/` y el README siguen coincidiendo con el código?
 - Idioma: los textos de la pantalla y del agente, los escenarios y los docs en español. El código y los comentarios en

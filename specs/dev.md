@@ -14,6 +14,12 @@
   `app/database.py` tiene los modelos de SQLAlchemy.
 - Todo cambio de esquema lleva una migración de Alembic: `just migration "<qué hace>"`. El modelo y la migración deben
   coincidir en tipos, nulabilidad y valores por defecto. El ORM confía en el modelo y Postgres confía en la migración.
+- En producción, las migraciones solo avanzan. Para deshacer una, escribe otra que la revierta.
+- La API anterior sigue sirviendo mientras la nueva migra al arrancar, así que una migración debe funcionar con el
+  código anterior. Si no, sepárala en dos despliegues: primero el código compatible y después la migración. Por
+  ejemplo, antes de borrar una columna despliega el código que ya no la lee. Antes de volver obligatoria una columna,
+  despliega el modelo que siempre la llena: SQLAlchemy manda `NULL` en una columna sin valor ni default, así que el
+  default de Postgres no protege al código anterior.
 - Las tareas son de un usuario. Toda consulta filtra por `current_user_id()`.
 - Las herramientas del agente regresan una frase corta en español para el modelo, o JSON cuando leen datos. Una tarea
   que no existe es una respuesta, no una excepción.

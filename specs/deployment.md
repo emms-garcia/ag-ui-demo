@@ -31,5 +31,4 @@
 - Las conversaciones viven en memoria, así que un despliegue o un reinicio las empieza de nuevo.
 
 ## Rollback
-Vuelve a desplegar el despliegue anterior desde el dashboard de Render, y promueve el despliegue anterior en el de
-Vercel.
+Haz roll forward con un PR nuevo, que sigue las reglas de migraciones de `specs/dev.md`.
