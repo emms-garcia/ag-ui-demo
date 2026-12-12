@@ -31,8 +31,4 @@
 - Las conversaciones viven en memoria, así que un despliegue o un reinicio las empieza de nuevo.
 
 ## Rollback
-- Sin migraciones nuevas: vuelve a desplegar el despliegue anterior desde el dashboard de Render, y promueve el
-  despliegue anterior en el de Vercel.
-- Con una migración nueva, no lo regreses desde Render. El build anterior corre `alembic upgrade head` al arrancar, no
-  conoce la revisión nueva y no arranca. Haz roll forward: un PR que revierte el código pero conserva la migración, o
-  una migración nueva que la deshace. Esa migración también debe funcionar con el código anterior (`specs/dev.md`).
+Haz roll forward con un PR nuevo, que sigue las reglas de migraciones de `specs/dev.md`.
