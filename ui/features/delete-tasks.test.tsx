@@ -6,7 +6,7 @@ import { expect } from "vitest";
 import { TaskList } from "../app/task-list";
 import { failToRespond, resetAgent, respondWith } from "../test/fake-agent";
 
-const feature = await loadFeature("../features/delete-from-list.feature");
+const feature = await loadFeature("../features/delete-tasks.feature");
 
 async function showMyList() {
   respondWith([

@@ -8,8 +8,10 @@ from fastapi.testclient import TestClient
 from pytest_bdd import given, parsers, then, when
 from sqlalchemy import delete
 
+from app.agent.graph import build_checkpointer, build_graph
 from app.database import Task, User, get_session
 from app.main import app
+from tests.fakes import Agent, ScriptedChatModel, tool_call
 
 # Scenarios not built yet are tagged @wip. The webapp's tests check the @webapp ones.
 SKIPPED_TAGS = {"wip": "Not built yet", "webapp": "Checked by the webapp's tests"}
@@ -34,6 +36,12 @@ def empty_task_list() -> None:
 def client() -> Iterator[TestClient]:
     with TestClient(app) as client:
         yield client
+
+
+@pytest.fixture
+def agent() -> Agent:
+    model = ScriptedChatModel()
+    return Agent(model, build_graph(model, build_checkpointer()))
 
 
 @pytest.fixture
@@ -64,9 +72,15 @@ def add_from_the_list(client: TestClient, title: str) -> None:
     client.post("/tasks", json={"title": title}).raise_for_status()
 
 
-@then(parsers.parse('"{title}" está hecha'))
-def is_done(client: TestClient, title: str) -> None:
-    assert next(task["done"] for task in client.get("/tasks").json() if task["title"] == title)
+@given(parsers.parse('que el agente agregó "{title}"'))
+@when(parsers.parse('le pido al agente que agregue "{title}"'))
+def ask_to_add(agent: Agent, title: str) -> None:
+    agent.run(tool_call("add_task", title=title))
+
+
+@then("mi lista está vacía")
+def list_is_empty(client: TestClient) -> None:
+    assert client.get("/tasks").json() == []
 
 
 @then(parsers.parse('mi lista muestra "{title}"'))

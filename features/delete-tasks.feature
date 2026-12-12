@@ -1,8 +1,8 @@
 # language: es
-Característica: Borrar tareas desde la lista
-  Como alguien que maneja sus tareas desde la lista
-  Quiero borrar una tarea con un clic
-  Para no tener que pedírselo al agente
+Característica: Borrar tareas
+  Como alguien con mucho por hacer
+  Quiero borrar tareas desde la lista o pidiéndoselo al agente
+  Para quitar lo que ya no tengo que hacer
 
   Escenario: Borrar una tarea desde la lista
     Dado que agregué "comprar leche" desde la lista
@@ -24,3 +24,8 @@ Característica: Borrar tareas desde la lista
     Cuando borro "comprar leche" desde la lista
     Entonces veo "No pude borrar la tarea. Intenta otra vez."
     Y mi lista muestra "comprar leche"
+
+  Escenario: Borrar una tarea con el agente
+    Dado que el agente agregó "llamar al dentista"
+    Cuando le pido al agente que borre "llamar al dentista"
+    Entonces mi lista está vacía
