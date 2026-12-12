@@ -2,10 +2,14 @@ import json
 from datetime import UTC, datetime
 
 from langchain_core.tools import tool
+from pydantic import TypeAdapter, ValidationError
 
 from app.database import Task, get_session
+from app.schemas import TaskTitle
 from app.tasks import users_task, users_tasks
 from app.users import current_user_id
+
+TITLE = TypeAdapter(TaskTitle)
 
 
 @tool
@@ -17,6 +21,10 @@ def list_tasks() -> str:
 @tool
 def add_task(title: str) -> str:
     """Add a task with the given title."""
+    try:
+        title = TITLE.validate_python(title)
+    except ValidationError:
+        return "No se agregó la tarea. El título debe tener de 1 a 200 caracteres y no puede estar en blanco."
     with get_session() as session:
         task = Task(user_id=current_user_id(), title=title)
         session.add(task)

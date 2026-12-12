@@ -20,6 +20,14 @@ Característica: Tareas
     Entonces "llamar al dentista" aparece tachada
     Y "comprar leche" no aparece tachada
 
+  Escenario: Un título en blanco no se agrega desde la lista
+    Cuando intento agregar "   " desde la lista
+    Entonces mi lista está vacía
+
+  Escenario: El agente no agrega una tarea con el título en blanco
+    Cuando le pido al agente que agregue "   "
+    Entonces mi lista está vacía
+
   Escenario: Agregar una tarea con el agente
     Cuando le pido al agente que agregue "llamar al dentista"
     Entonces mi lista muestra "llamar al dentista"

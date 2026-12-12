@@ -42,6 +42,11 @@ def add_from_the_list(client: TestClient, title: str) -> None:
     client.post("/tasks", json={"title": title}).raise_for_status()
 
 
+@when(parsers.parse('intento agregar "{title}" desde la lista'))
+def try_to_add_from_the_list(client: TestClient, title: str) -> None:
+    client.post("/tasks", json={"title": title})
+
+
 @given(parsers.parse('que el agente agregó "{title}"'))
 @when(parsers.parse('le pido al agente que agregue "{title}"'))
 def ask_to_add(agent: Agent, title: str) -> None:
