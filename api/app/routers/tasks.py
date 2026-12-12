@@ -1,23 +1,11 @@
-from typing import Literal
-
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel
 
 from app.database import Task, get_session
-from app.schemas import TaskOut, TaskTitle
+from app.schemas import TaskIn, TaskOut, TaskUpdate
 from app.tasks import users_task, users_tasks
 from app.users import current_user_id
 
 router = APIRouter(prefix="/tasks", tags=["tasks"])
-
-
-class TaskIn(BaseModel):
-    title: TaskTitle
-
-
-class TaskUpdate(BaseModel):
-    # The list can only complete a task, like the agent (specs/product.md).
-    done: Literal[True]
 
 
 @router.get("")

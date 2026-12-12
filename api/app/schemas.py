@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, StringConstraints
 
@@ -14,3 +14,16 @@ class TaskOut(BaseModel):
     id: int
     title: str
     done: bool
+
+
+class TaskIn(BaseModel):
+    """A task added from the list."""
+
+    title: TaskTitle
+
+
+class TaskUpdate(BaseModel):
+    """A change to a task from the list."""
+
+    # The list can only complete a task, like the agent (specs/product.md).
+    done: Literal[True]
