@@ -37,8 +37,9 @@
 
 ## Pruebas
 - El comportamiento empieza como un escenario en `features/` (`specs/gherkin_rules.md`).
-- Escenarios de la API: definiciones de pasos en `api/tests/test_<feature>.py` con pytest-bdd. Corren el grafo y la base
-  de datos reales. El modelo es `ScriptedChatModel` de `api/tests/fakes.py`, así que las pruebas nunca llaman a Groq.
+- Escenarios de la API: definiciones de pasos en `api/tests/test_<feature>.py` con pytest-bdd, y las que usan varias
+  features en `api/tests/conftest.py`. Corren el grafo y la base de datos reales. El modelo es `ScriptedChatModel` de
+  `api/tests/fakes.py`, así que las pruebas nunca llaman a Groq.
 - Escenarios `@webapp`: `ui/features/<feature>.test.tsx` con vitest-cucumber, sobre el agente falso de
   `ui/test/fake-agent.ts`. Revisa lo que muestra la pantalla, no qué mocks se llamaron.
 - Las pruebas unitarias cubren los casos límite que los escenarios no cubren: `api/tests/test_*.py` y

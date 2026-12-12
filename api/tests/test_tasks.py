@@ -1,5 +1,6 @@
 import asyncio
 import json
+from collections.abc import Callable
 from dataclasses import dataclass
 
 import pytest
@@ -31,16 +32,6 @@ def agent() -> Agent:
     return Agent(model, build_graph(model, build_checkpointer()))
 
 
-def task_id(client: TestClient, title: str) -> int:
-    return next(task["id"] for task in client.get("/tasks").json() if task["title"] == title)
-
-
-@given(parsers.parse('que agregué "{title}" desde la lista'))
-@when(parsers.parse('agrego "{title}" desde la lista'))
-def add_from_the_list(client: TestClient, title: str) -> None:
-    client.post("/tasks", json={"title": title}).raise_for_status()
-
-
 @when(parsers.parse('intento agregar "{title}" desde la lista'))
 def try_to_add_from_the_list(client: TestClient, title: str) -> None:
     client.post("/tasks", json={"title": title})
@@ -53,13 +44,13 @@ def ask_to_add(agent: Agent, title: str) -> None:
 
 
 @when(parsers.parse('le pido al agente que complete "{title}"'))
-def ask_to_complete(agent: Agent, client: TestClient, title: str) -> None:
-    agent.run(tool_call("complete_task", task_id=task_id(client, title)))
+def ask_to_complete(agent: Agent, task_id: Callable[[str], int], title: str) -> None:
+    agent.run(tool_call("complete_task", task_id=task_id(title)))
 
 
 @when(parsers.parse('le pido al agente que borre "{title}"'))
-def ask_to_delete(agent: Agent, client: TestClient, title: str) -> None:
-    agent.run(tool_call("delete_task", task_id=task_id(client, title)))
+def ask_to_delete(agent: Agent, task_id: Callable[[str], int], title: str) -> None:
+    agent.run(tool_call("delete_task", task_id=task_id(title)))
 
 
 @when("le mando un mensaje al agente", target_fixture="agent_state")
@@ -70,11 +61,6 @@ def send_a_message(agent: Agent) -> dict:
 @then(parsers.parse('mi lista muestra "{title}"'))
 def list_shows(client: TestClient, title: str) -> None:
     assert [task["title"] for task in client.get("/tasks").json()] == [title]
-
-
-@then(parsers.parse('"{title}" está hecha'))
-def is_done(client: TestClient, title: str) -> None:
-    assert next(task["done"] for task in client.get("/tasks").json() if task["title"] == title)
 
 
 @then("mi lista está vacía")
