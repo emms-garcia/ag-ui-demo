@@ -216,4 +216,50 @@ describe("TaskList", () => {
       expect(screen.queryByText("No pude completar la tarea. Intenta otra vez.")).not.toBeInTheDocument();
     });
   });
+
+  describe("deleting a task", () => {
+    const milk = { id: 1, title: "comprar leche", done: false };
+    const dentist = { id: 2, title: "llamar al dentista", done: false };
+    const deleteMilk = () => userEvent.click(screen.getByRole("button", { name: "Borrar comprar leche" }));
+
+    beforeEach(async () => {
+      respondWith([milk]);
+      render(<TaskList />);
+      await screen.findByText("comprar leche");
+    });
+
+    it("asks the API to delete it", async () => {
+      respondWith(null);
+      await deleteMilk();
+      expect(fetch).toHaveBeenCalledWith("/api/tasks/1", { method: "DELETE" });
+    });
+
+    it("takes it off the list when it was already gone", async () => {
+      vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 404 }));
+      await deleteMilk();
+      await waitFor(() => expect(screen.queryByText("comprar leche")).not.toBeInTheDocument());
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    });
+
+    it("keeps what the agent added while the task was being deleted", async () => {
+      let respond: () => void = () => {};
+      const deleted = new Promise((resolve) => (respond = () => resolve({ ok: true, status: 204 })));
+      vi.stubGlobal("fetch", vi.fn().mockReturnValue(deleted));
+      await deleteMilk();
+      act(() => agent.setState({ tasks: [milk, dentist] }));
+      await act(async () => respond());
+      expect(screen.queryByText("comprar leche")).not.toBeInTheDocument();
+      expect(screen.getByText("llamar al dentista")).toBeInTheDocument();
+    });
+
+    it("clears the notice once deleting works", async () => {
+      failToRespond();
+      await deleteMilk();
+      await screen.findByText("No pude borrar la tarea. Intenta otra vez.");
+      respondWith(null);
+      await deleteMilk();
+      await waitFor(() => expect(screen.queryByText("comprar leche")).not.toBeInTheDocument());
+      expect(screen.queryByText("No pude borrar la tarea. Intenta otra vez.")).not.toBeInTheDocument();
+    });
+  });
 });

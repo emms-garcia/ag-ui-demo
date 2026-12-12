@@ -58,11 +58,6 @@ def send_a_message(agent: Agent) -> dict:
     return agent.run(tool_call("list_tasks"))
 
 
-@then(parsers.parse('mi lista muestra "{title}"'))
-def list_shows(client: TestClient, title: str) -> None:
-    assert [task["title"] for task in client.get("/tasks").json()] == [title]
-
-
 @then("mi lista está vacía")
 def list_is_empty(client: TestClient) -> None:
     assert client.get("/tasks").json() == []

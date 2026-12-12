@@ -34,3 +34,14 @@ def complete_task(task_id: int, _: TaskUpdate, user_id: int = Depends(current_us
         task.done = True
         session.commit()
         return TaskOut.model_validate(task)
+
+
+@router.delete("/{task_id}", status_code=204)
+def delete_task(task_id: int, user_id: int = Depends(current_user_id)) -> None:
+    """Delete a task from the list."""
+    with get_session() as session:
+        task = users_task(session, user_id, task_id)
+        if task is None:
+            raise HTTPException(status_code=404, detail="No existe la tarea.")
+        session.delete(task)
+        session.commit()

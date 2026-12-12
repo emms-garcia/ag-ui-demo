@@ -69,6 +69,11 @@ def is_done(client: TestClient, title: str) -> None:
     assert next(task["done"] for task in client.get("/tasks").json() if task["title"] == title)
 
 
+@then(parsers.parse('mi lista muestra "{title}"'))
+def list_shows(client: TestClient, title: str) -> None:
+    assert [task["title"] for task in client.get("/tasks").json()] == [title]
+
+
 def pytest_bdd_apply_tag(tag: str, function: object) -> bool | None:
     if tag in SKIPPED_TAGS:
         pytest.mark.skip(reason=SKIPPED_TAGS[tag])(function)

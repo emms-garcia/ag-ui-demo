@@ -10,6 +10,7 @@ export function TaskList() {
   const [title, setTitle] = useState("");
   const [addFailed, setAddFailed] = useState(false);
   const [completeFailed, setCompleteFailed] = useState(false);
+  const [deleteFailed, setDeleteFailed] = useState(false);
   // One add at a time, so a second Enter doesn't add the task twice.
   const [adding, setAdding] = useState(false);
   // Retrying bumps this, which loads the tasks again.
@@ -89,6 +90,21 @@ export function TaskList() {
     }
   }
 
+  async function deleteTask(id: number) {
+    setDeleteFailed(false);
+    try {
+      const response = await fetch(`/api/tasks/${id}`, { method: "DELETE" });
+      // Not found means it's already gone, for example deleted by the agent.
+      if (!response.ok && response.status !== 404) throw new Error(`Deleting the task failed with ${response.status}`);
+      // Update the latest list. The agent may have changed it while the request was out.
+      // A task can only be clicked once the agent has tasks.
+      const latest: Task[] = agent.state.tasks;
+      agent.setState({ ...agent.state, tasks: latest.filter((task) => task.id !== id) });
+    } catch {
+      setDeleteFailed(true);
+    }
+  }
+
   return (
     <section className="flex flex-col gap-6 overflow-y-auto bg-zinc-50 p-10">
       <div className="flex items-baseline justify-between">
@@ -134,10 +150,23 @@ export function TaskList() {
             >
               {task.done && "✓"}
             </button>
-            <span className={task.done ? "text-zinc-400 line-through" : ""}>{task.title}</span>
+            <span className={`flex-1 wrap-anywhere ${task.done ? "text-zinc-400 line-through" : ""}`}>{task.title}</span>
+            <button
+              type="button"
+              aria-label={`Borrar ${task.title}`}
+              onClick={() => deleteTask(task.id)}
+              className="text-zinc-400 hover:text-red-700"
+            >
+              ✕
+            </button>
           </li>
         ))}
       </ul>
+      {deleteFailed && (
+        <p role="alert" className="text-red-800">
+          No pude borrar la tarea. Intenta otra vez.
+        </p>
+      )}
       {completeFailed && (
         <p role="alert" className="text-red-800">
           No pude completar la tarea. Intenta otra vez.
