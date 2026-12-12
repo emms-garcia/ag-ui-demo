@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { expect } from "vitest";
 
 import { TaskList } from "../app/task-list";
-import { agent, resetAgent, respondWith } from "../test/fake-agent";
+import { agent, failToRespond, resetAgent, respondWith } from "../test/fake-agent";
 
 const feature = await loadFeature("../features/tasks.feature");
 
@@ -26,6 +26,23 @@ describeFeature(
       });
       And("la caja está vacía", () => {
         expect(screen.getByPlaceholderText("Agrega una tarea")).toHaveValue("");
+      });
+    });
+
+    Scenario("La caja avisa cuando no pudo agregar la tarea", ({ Given, When, Then, And }) => {
+      Given("que mis tareas no se pueden guardar ahora", async () => {
+        render(<TaskList />);
+        await screen.findByText(/Todavía no hay tareas/);
+        failToRespond();
+      });
+      When('escribo "comprar leche" en la caja y presiono Enter', async () => {
+        await userEvent.type(screen.getByPlaceholderText("Agrega una tarea"), "comprar leche{Enter}");
+      });
+      Then('veo "No pude agregar la tarea. Intenta otra vez."', async () => {
+        expect(await screen.findByRole("alert")).toHaveTextContent("No pude agregar la tarea. Intenta otra vez.");
+      });
+      And('la caja todavía dice "comprar leche"', () => {
+        expect(screen.getByPlaceholderText("Agrega una tarea")).toHaveValue("comprar leche");
       });
     });
 

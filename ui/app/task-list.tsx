@@ -8,6 +8,9 @@ export type Task = { id: number; title: string; done: boolean };
 export function TaskList() {
   const { agent } = useAgent({ agentId: "tasks" });
   const [title, setTitle] = useState("");
+  const [addFailed, setAddFailed] = useState(false);
+  // One add at a time, so a second Enter doesn't add the task twice.
+  const [adding, setAdding] = useState(false);
   // Retrying bumps this, which loads the tasks again.
   const [attempt, setAttempt] = useState(0);
   // The list is loaded only once a load for the current agent and attempt has finished.
@@ -43,15 +46,27 @@ export function TaskList() {
 
   async function addTask(event: FormEvent) {
     event.preventDefault();
-    const response = await fetch("/api/tasks", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title }),
-    });
-    const task: Task = await response.json();
-    // Append to the latest list. The agent may have changed it while the request was out.
-    agent.setState({ ...agent.state, tasks: [...(agent.state.tasks ?? []), task] });
-    setTitle("");
+    setAddFailed(false);
+    setAdding(true);
+    const sent = title;
+    try {
+      const response = await fetch("/api/tasks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: sent }),
+      });
+      if (!response.ok) throw new Error(`Adding the task failed with ${response.status}`);
+      const task: Task = await response.json();
+      // Append to the latest list. The agent may have changed it while the request was out.
+      agent.setState({ ...agent.state, tasks: [...(agent.state.tasks ?? []), task] });
+      // Keep whatever the person started typing while the task was being added.
+      setTitle((current) => (current === sent ? "" : current));
+    } catch {
+      // The title stays in the box, so the person can try again.
+      setAddFailed(true);
+    } finally {
+      setAdding(false);
+    }
   }
 
   return (
@@ -65,16 +80,23 @@ export function TaskList() {
           value={title}
           onChange={(event) => setTitle(event.target.value)}
           placeholder="Agrega una tarea"
+          // The API takes titles of up to 200 characters.
+          maxLength={200}
           className="flex-1 rounded-lg border border-zinc-300 bg-white px-4 py-2 outline-none focus:border-zinc-500"
         />
         <button
           type="submit"
-          disabled={!title.trim()}
+          disabled={!title.trim() || adding}
           className="rounded-lg bg-zinc-900 px-5 py-2 font-medium text-white disabled:opacity-30"
         >
           Agregar
         </button>
       </form>
+      {addFailed && (
+        <p role="alert" className="text-red-800">
+          No pude agregar la tarea. Intenta otra vez.
+        </p>
+      )}
       <ul className="flex flex-col gap-2">
         {tasks.map((task) => (
           <li key={task.id} className="flex items-center gap-3 rounded-lg border border-zinc-200 bg-white px-4 py-3">
