@@ -7,5 +7,6 @@ setVitestCucumberConfiguration({ ...getVitestCucumberConfiguration(), language: 
 
 vi.mock("@copilotkit/react-core/v2", async () => {
   const { useFakeAgent } = await import("./test/fake-agent");
-  return { useAgent: useFakeAgent };
+  const { FakeChat } = await import("./test/fake-chat");
+  return { useAgent: useFakeAgent, CopilotChat: FakeChat };
 });
