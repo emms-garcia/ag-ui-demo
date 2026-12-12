@@ -9,6 +9,7 @@ export function TaskList() {
   const { agent } = useAgent({ agentId: "tasks" });
   const [title, setTitle] = useState("");
   const [addFailed, setAddFailed] = useState(false);
+  const [completeFailed, setCompleteFailed] = useState(false);
   // One add at a time, so a second Enter doesn't add the task twice.
   const [adding, setAdding] = useState(false);
   // Retrying bumps this, which loads the tasks again.
@@ -69,6 +70,25 @@ export function TaskList() {
     }
   }
 
+  async function completeTask(id: number) {
+    setCompleteFailed(false);
+    try {
+      const response = await fetch(`/api/tasks/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ done: true }),
+      });
+      if (!response.ok) throw new Error(`Completing the task failed with ${response.status}`);
+      const completed: Task = await response.json();
+      // Update the latest list. The agent may have changed it while the request was out.
+      // A task can only be clicked once the agent has tasks.
+      const latest: Task[] = agent.state.tasks;
+      agent.setState({ ...agent.state, tasks: latest.map((task) => (task.id === completed.id ? completed : task)) });
+    } catch {
+      setCompleteFailed(true);
+    }
+  }
+
   return (
     <section className="flex flex-col gap-6 overflow-y-auto bg-zinc-50 p-10">
       <div className="flex items-baseline justify-between">
@@ -100,17 +120,29 @@ export function TaskList() {
       <ul className="flex flex-col gap-2">
         {tasks.map((task) => (
           <li key={task.id} className="flex items-center gap-3 rounded-lg border border-zinc-200 bg-white px-4 py-3">
-            <span
+            {/* A task can be completed but not undone, like with the agent (specs/product.md). */}
+            <button
+              type="button"
+              role="checkbox"
+              aria-checked={task.done}
+              aria-label={task.title}
+              disabled={task.done}
+              onClick={() => completeTask(task.id)}
               className={`flex size-5 items-center justify-center rounded-full border text-xs ${
-                task.done ? "border-emerald-500 bg-emerald-500 text-white" : "border-zinc-300"
+                task.done ? "border-emerald-500 bg-emerald-500 text-white" : "border-zinc-300 hover:border-emerald-500"
               }`}
             >
               {task.done && "✓"}
-            </span>
+            </button>
             <span className={task.done ? "text-zinc-400 line-through" : ""}>{task.title}</span>
           </li>
         ))}
       </ul>
+      {completeFailed && (
+        <p role="alert" className="text-red-800">
+          No pude completar la tarea. Intenta otra vez.
+        </p>
+      )}
       {loading === "loading" && tasks.length === 0 && (
         <p role="status" className="text-zinc-500">
           Cargando tus tareas…

@@ -1,29 +1,12 @@
 import json
-from collections.abc import Iterator
 
 import pytest
 from langchain_core.tools import BaseTool
-from sqlalchemy import delete
 
 from app.agent.tools import add_task, complete_task, delete_task, list_tasks
-from app.database import Task, User, get_session
+from app.database import Task, get_session
 
 TOOLS = [pytest.param(complete_task, id="complete"), pytest.param(delete_task, id="delete")]
-
-
-@pytest.fixture
-def others_task_id() -> Iterator[int]:
-    with get_session() as session:
-        other = User(name="Someone else")
-        session.add(other)
-        session.flush()
-        task = Task(user_id=other.id, title="their task")
-        session.add(task)
-        session.commit()
-        yield task.id
-        session.execute(delete(Task).where(Task.user_id == other.id))
-        session.delete(other)
-        session.commit()
 
 
 @pytest.mark.parametrize(

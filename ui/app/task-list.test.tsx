@@ -49,6 +49,18 @@ describe("TaskList", () => {
     expect(await screen.findByText("comprar leche")).toBeInTheDocument();
   });
 
+  it("asks the API to add the task", async () => {
+    render(<TaskList />);
+    await screen.findByText(/Todavía no hay tareas/);
+    respondWith({ id: 1, title: "comprar leche", done: false });
+    await userEvent.type(screen.getByPlaceholderText("Agrega una tarea"), "comprar leche{Enter}");
+    expect(fetch).toHaveBeenCalledWith("/api/tasks", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: "comprar leche" }),
+    });
+  });
+
   it("takes titles of up to 200 characters, like the API", async () => {
     render(<TaskList />);
     await userEvent.type(screen.getByPlaceholderText("Agrega una tarea"), "a".repeat(201));
@@ -154,6 +166,54 @@ describe("TaskList", () => {
       await act(async () => answers[1](ok([])));
       await act(async () => answers[0](ok([{ id: 1, title: "comprar leche", done: false }])));
       expect(screen.getByText(/Todavía no hay tareas/)).toBeInTheDocument();
+    });
+  });
+
+  describe("completing a task", () => {
+    const milk = { id: 1, title: "comprar leche", done: false };
+
+    beforeEach(async () => {
+      respondWith([milk]);
+      render(<TaskList />);
+      await screen.findByText("comprar leche");
+    });
+
+    it("asks the API to complete it", async () => {
+      respondWith({ ...milk, done: true });
+      await userEvent.click(screen.getByRole("checkbox", { name: "comprar leche" }));
+      expect(fetch).toHaveBeenCalledWith("/api/tasks/1", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ done: true }),
+      });
+    });
+
+    it("can't undo a done task", async () => {
+      respondWith({ ...milk, done: true });
+      await userEvent.click(screen.getByRole("checkbox", { name: "comprar leche" }));
+      expect(await screen.findByRole("checkbox", { name: "comprar leche", checked: true })).toBeDisabled();
+    });
+
+    it("keeps what the agent added while the task was being completed", async () => {
+      let respond: (task: unknown) => void = () => {};
+      const completed = new Promise((resolve) => (respond = (task) => resolve({ ok: true, json: () => task })));
+      vi.stubGlobal("fetch", vi.fn().mockReturnValue(completed));
+      await userEvent.click(screen.getByRole("checkbox", { name: "comprar leche" }));
+      const dentist = { id: 2, title: "llamar al dentista", done: false };
+      act(() => agent.setState({ tasks: [milk, dentist] }));
+      await act(async () => respond({ ...milk, done: true }));
+      expect(screen.getByText("llamar al dentista")).toBeInTheDocument();
+      expect(screen.getByText("comprar leche")).toHaveClass("line-through");
+    });
+
+    it("clears the notice once completing works", async () => {
+      failToRespond();
+      await userEvent.click(screen.getByRole("checkbox", { name: "comprar leche" }));
+      await screen.findByText("No pude completar la tarea. Intenta otra vez.");
+      respondWith({ ...milk, done: true });
+      await userEvent.click(screen.getByRole("checkbox", { name: "comprar leche" }));
+      await screen.findByRole("checkbox", { name: "comprar leche", checked: true });
+      expect(screen.queryByText("No pude completar la tarea. Intenta otra vez.")).not.toBeInTheDocument();
     });
   });
 });

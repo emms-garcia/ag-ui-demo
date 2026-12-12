@@ -11,7 +11,8 @@ el momento.
 - Una tarea tiene un título y está pendiente o hecha.
 - La lista y el agente son dos formas de hacer lo mismo. El agente siempre ve la lista actual, incluidas las tareas que
   se agregaron desde la lista.
-- Desde la lista, la persona puede agregar tareas. Con el agente, puede agregarlas, completarlas y borrarlas.
+- Desde la lista, la persona puede agregar y completar tareas. Con el agente, puede agregarlas, completarlas y
+  borrarlas.
 
 ## Reglas
 - Una tarea es de su usuario. Nadie ve ni cambia las tareas de otro usuario.
@@ -25,3 +26,4 @@ el momento.
 - Iniciar sesión y tener más de un usuario. La app tiene un solo usuario precargado.
 - Prioridades, fechas límite, recordatorios, tareas recurrentes y compartir tareas.
 - Editar el título de una tarea.
+- Regresar a pendiente una tarea hecha, desde la lista o con el agente.
