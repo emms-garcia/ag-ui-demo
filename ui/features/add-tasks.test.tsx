@@ -4,9 +4,9 @@ import userEvent from "@testing-library/user-event";
 import { expect } from "vitest";
 
 import { TaskList } from "../app/task-list";
-import { agent, failToRespond, resetAgent, respondWith } from "../test/fake-agent";
+import { failToRespond, resetAgent, respondWith } from "../test/fake-agent";
 
-const feature = await loadFeature("../features/tasks.feature");
+const feature = await loadFeature("../features/add-tasks.feature");
 
 describeFeature(
   feature,
@@ -43,24 +43,6 @@ describeFeature(
       });
       And('la caja todavía dice "comprar leche"', () => {
         expect(screen.getByPlaceholderText("Agrega una tarea")).toHaveValue("comprar leche");
-      });
-    });
-
-    Scenario("Las tareas hechas aparecen tachadas", ({ Given, Then, And }) => {
-      Given('que mi lista tiene "comprar leche" y la tarea hecha "llamar al dentista"', () => {
-        agent.state = {
-          tasks: [
-            { id: 1, title: "comprar leche", done: false },
-            { id: 2, title: "llamar al dentista", done: true },
-          ],
-        };
-        render(<TaskList />);
-      });
-      Then('"llamar al dentista" aparece tachada', () => {
-        expect(screen.getByText("llamar al dentista")).toHaveClass("line-through");
-      });
-      And('"comprar leche" no aparece tachada', () => {
-        expect(screen.getByText("comprar leche")).not.toHaveClass("line-through");
       });
     });
   },

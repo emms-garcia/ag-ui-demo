@@ -6,7 +6,7 @@ import { expect } from "vitest";
 import { TaskList } from "../app/task-list";
 import { failToRespond, resetAgent, respondWith } from "../test/fake-agent";
 
-const feature = await loadFeature("../features/complete-from-list.feature");
+const feature = await loadFeature("../features/complete-tasks.feature");
 const MILK = { id: 1, title: "comprar leche", done: false };
 
 async function showMyList() {
