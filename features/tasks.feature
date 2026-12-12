@@ -15,6 +15,13 @@ Característica: Tareas
     Y la caja está vacía
 
   @webapp
+  Escenario: La caja avisa cuando no pudo agregar la tarea
+    Dado que mis tareas no se pueden guardar ahora
+    Cuando escribo "comprar leche" en la caja y presiono Enter
+    Entonces veo "No pude agregar la tarea. Intenta otra vez."
+    Y la caja todavía dice "comprar leche"
+
+  @webapp
   Escenario: Las tareas hechas aparecen tachadas
     Dado que mi lista tiene "comprar leche" y la tarea hecha "llamar al dentista"
     Entonces "llamar al dentista" aparece tachada

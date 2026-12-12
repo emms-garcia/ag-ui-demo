@@ -34,7 +34,7 @@ describe("TaskList", () => {
   it("keeps what the agent added while a task was being added", async () => {
     render(<TaskList />);
     let respond: (task: unknown) => void = () => {};
-    vi.stubGlobal("fetch", vi.fn(() => new Promise((resolve) => (respond = (task) => resolve({ json: () => task })))));
+    vi.stubGlobal("fetch", vi.fn(() => new Promise((resolve) => (respond = (task) => resolve({ ok: true, json: () => task })))));
     await userEvent.type(screen.getByPlaceholderText("Agrega una tarea"), "comprar leche{Enter}");
     act(() => agent.setState({ tasks: [{ id: 1, title: "llamar al dentista", done: false }] }));
     await act(async () => respond({ id: 2, title: "comprar leche", done: false }));
@@ -43,10 +43,60 @@ describe("TaskList", () => {
   });
 
   it("adds a task before the list has loaded", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockReturnValueOnce(new Promise(() => {})).mockResolvedValue({ json: () => ({ id: 1, title: "comprar leche", done: false }) }));
+    vi.stubGlobal("fetch", vi.fn().mockReturnValueOnce(new Promise(() => {})).mockResolvedValue({ ok: true, json: () => ({ id: 1, title: "comprar leche", done: false }) }));
     render(<TaskList />);
     await userEvent.type(screen.getByPlaceholderText("Agrega una tarea"), "comprar leche{Enter}");
     expect(await screen.findByText("comprar leche")).toBeInTheDocument();
+  });
+
+  it("takes titles of up to 200 characters, like the API", async () => {
+    render(<TaskList />);
+    await userEvent.type(screen.getByPlaceholderText("Agrega una tarea"), "a".repeat(201));
+    expect(screen.getByPlaceholderText("Agrega una tarea")).toHaveValue("a".repeat(200));
+  });
+
+  it("tells the person when the request can't go out, and keeps the title", async () => {
+    render(<TaskList />);
+    await screen.findByText(/Todavía no hay tareas/);
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Failed to fetch")));
+    await userEvent.type(screen.getByPlaceholderText("Agrega una tarea"), "comprar leche{Enter}");
+    expect(await screen.findByRole("alert")).toHaveTextContent("No pude agregar la tarea. Intenta otra vez.");
+    expect(screen.getByPlaceholderText("Agrega una tarea")).toHaveValue("comprar leche");
+  });
+
+  describe("while a task is being added", () => {
+    let respond: (task: unknown) => void = () => {};
+
+    beforeEach(async () => {
+      render(<TaskList />);
+      await screen.findByText(/Todavía no hay tareas/);
+      const added = new Promise((resolve) => (respond = (task) => resolve({ ok: true, json: () => task })));
+      vi.stubGlobal("fetch", vi.fn().mockReturnValue(added));
+      await userEvent.type(screen.getByPlaceholderText("Agrega una tarea"), "comprar leche{Enter}");
+    });
+
+    it("doesn't add it twice on a second Enter", async () => {
+      await userEvent.type(screen.getByPlaceholderText("Agrega una tarea"), "{Enter}");
+      expect(fetch).toHaveBeenCalledTimes(1);
+    });
+
+    it("keeps what the person starts typing", async () => {
+      await userEvent.type(screen.getByPlaceholderText("Agrega una tarea"), " y pan");
+      await act(async () => respond({ id: 1, title: "comprar leche", done: false }));
+      expect(screen.getByPlaceholderText("Agrega una tarea")).toHaveValue("comprar leche y pan");
+    });
+  });
+
+  it("clears the notice once adding works", async () => {
+    render(<TaskList />);
+    await screen.findByText(/Todavía no hay tareas/);
+    failToRespond();
+    await userEvent.type(screen.getByPlaceholderText("Agrega una tarea"), "comprar leche{Enter}");
+    await screen.findByText("No pude agregar la tarea. Intenta otra vez.");
+    respondWith({ id: 1, title: "comprar leche", done: false });
+    await userEvent.click(screen.getByRole("button", { name: "Agregar" }));
+    expect(await screen.findByText("comprar leche")).toBeInTheDocument();
+    expect(screen.queryByText("No pude agregar la tarea. Intenta otra vez.")).not.toBeInTheDocument();
   });
 
   it("doesn't say it's loading when the agent already has tasks", () => {
