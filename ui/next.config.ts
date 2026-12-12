@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/api/tasks", destination: `${apiUrl}/tasks` },
       { source: "/api/tasks/:path+", destination: `${apiUrl}/tasks/:path+` },
+      // The webapp waits for this to answer while Render wakes the API up.
+      { source: "/api/health", destination: `${apiUrl}/agent/health` },
     ];
   },
 };

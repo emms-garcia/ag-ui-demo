@@ -25,7 +25,8 @@
 - Revisa si `main` cambió el código que falla desde el release del evento: `git log <release>..origin/main -- <file>`.
 
 ## Límites del plan gratuito
-- La API se duerme tras 15 minutos sin uso. La primera petición después tarda cerca de un minuto.
+- La API se duerme tras 15 minutos sin uso. La primera petición después tarda cerca de un minuto. Mientras tanto, la
+  webapp muestra un aviso y espera a que `/agent/health` conteste, hasta 2 minutos.
 - El Postgres gratuito de Render vence 30 días después de crearse. Vuelve a crearlo desde `render.yaml`. Sus datos son
   de demo.
 - Las conversaciones viven en memoria, así que un despliegue o un reinicio las empieza de nuevo.
